@@ -14,6 +14,9 @@ import FollowNotificationPage from '../feature/notification/pages/followNoficati
 import Saved from '../feature/post/components/Saved'
 import Explore from '../feature/post/components/Explore'
 import SearchBarPage from '../Componenet/SearchBarPage'
+import ResetPassword from '../feature/auth/pages/ResetPassword'
+import ForgotPassword from '../feature/auth/pages/ForgotPassword'
+import ForgotVerifyOTP from '../feature/auth/pages/ForgotVerifyOTP'
 
 
 
@@ -23,6 +26,10 @@ export const router = createBrowserRouter([
   { path: "/login", element: <Public><Login /></Public> },
   { path: "/register", element: <Public><Register /></Public> },
   { path: "/verify-otp", element: <Public><VerifyOTP /></Public> },
+  { path: "/reset-password", element: <Public><ResetPassword /></Public> },
+  { path: "/forgot-password", element: <Public><ForgotPassword /></Public> },
+  { path: "/ForgotVerifyOTP", element: <Public><ForgotVerifyOTP/></Public> },
+
 
   // Protected routes
   { path: "/", element: <Protected><Home /></Protected> },
@@ -30,9 +37,9 @@ export const router = createBrowserRouter([
   { path: "/profile", element: <Protected><Profile /></Protected> },
   { path: "/profile/edit", element: <Protected><ProfileEdit /></Protected> },
   { path: "/post/:postid", element: <Protected><PostDetails /></Protected> },
-  { path: "/search", element: <Protected><SearchBarPage/></Protected> },
+  { path: "/search", element: <Protected><SearchBarPage /></Protected> },
   { path: "/user/:id", element: <Protected><UserProfilePage /></Protected> },
   { path: "/notifications", element: <Protected><FollowNotificationPage /></Protected> },
   { path: "/saved", element: <Protected><Saved /></Protected> },
-   { path: "/explore", element: <Protected><Explore/></Protected> }
+  { path: "/explore", element: <Protected><Explore /></Protected> }
 ])

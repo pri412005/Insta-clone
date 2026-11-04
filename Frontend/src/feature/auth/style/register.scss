@@ -37,35 +37,49 @@ body,
 }
 
 // ===== brand =====
+
+// ===== BRAND - SAME AS LOGIN =====
+
 .reg-brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  width: fit-content;
+  text-decoration: none;
 
   &__logo {
-    width: 32.5px;
-    height: 32.5px;
-    border-radius: 10px;
-    display: grid;
-    place-items: center;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: linear-gradient(
+      135deg,
+      #7c4ddf 0%,
+      #a456d6 50%,
+      #f2608f 100%
+    );
     color: #fff;
-    font-size: 17px;
-    background: linear-gradient(135deg, #f7a35c 0%, #ee6a8f 50%, #a463cf 100%);
-    box-shadow: 0 6px 14px rgba(200, 100, 160, 0.3);
+    font-size: 24px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(124, 77, 223, 0.35);
   }
 
   &__name {
-    font-family: $serif;
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #1d0f4a;
   }
 
   &--mobile {
     display: none;
-    margin-bottom: 22px;
+    margin: 0 auto 22px;
   }
 }
+
 
 // ===== LEFT : HERO =====
 .reg-hero {
@@ -584,6 +598,9 @@ body,
 @media (max-width: 900px) {
   .register-page {
     grid-template-columns: 1fr;
+    min-height: 100vh;
+    height: auto;
+    overflow: visible;
   }
 
   .reg-hero {
@@ -591,11 +608,13 @@ body,
   }
 
   .reg-brand--mobile {
-    display: flex;
+    display: inline-flex;
   }
 
   .reg-side {
+    min-height: 100vh;
     padding: 24px 16px;
+    overflow-y: visible;
     background: linear-gradient(160deg, #f1ebfc, #fbeee9);
   }
 }

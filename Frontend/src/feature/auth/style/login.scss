@@ -51,47 +51,41 @@
 
 // BRAND LOGO
 
-.brand-logo {
-  position: relative;
-  z-index: 1;
-  display: flex;
+.reg-brand {
+  display: inline-flex;
   align-items: center;
   gap: 12px;
   width: fit-content;
-  color: #30243b;
   text-decoration: none;
 
-  &__icon {
-    width: 42px;
-    height: 42px;
+  &__logo {
+    width: 44px;
+    height: 44px;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
     border-radius: 12px;
-    background: linear-gradient(
-      135deg,
-      #ffbd88,
-      #ed639d,
-      #9560d8
-    );
+    background: linear-gradient(135deg,
+        #7c4ddf 0%,
+        #a456d6 50%,
+        #f2608f 100%);
     color: #fff;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
-
-    svg {
-      font-size: 27px;
-    }
+    font-size: 24px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(124, 77, 223, 0.35);
   }
 
   &__name {
-    font-family: Georgia, serif;
-    font-size: 20px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 26px;
     font-weight: 700;
-    letter-spacing: -0.5px;
+    color: #1d0f4a;
   }
 
   &--mobile {
     display: none;
+    margin: 0 auto 22px;
   }
 }
 
@@ -488,6 +482,11 @@
     grid-template-columns: 1fr;
     gap: 28px;
 
+    .login-hero__tag {
+      margin-top: 20px;
+    }
+
+
     &__heading {
       font-size: 54px;
     }
@@ -517,13 +516,19 @@
   }
 
   .login-container {
+    width: 100%;
     max-width: 397px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
-  .brand-logo--mobile {
+  .login-container .reg-brand.reg-brand--mobile {
     display: flex;
+    width: 100%;
     justify-content: center;
-    margin: 0 auto 32px;
+    align-items: center;
+    margin: 0 auto 22px;
+    box-sizing: border-box;
   }
 
   .login-heading {

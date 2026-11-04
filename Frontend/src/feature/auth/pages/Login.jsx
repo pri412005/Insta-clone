@@ -56,11 +56,10 @@ const Login = () => {
 
                 {/* Logo */}
                 <Link to="/" className="brand-logo">
-                    <span className="brand-logo__icon">
-                        <FaInstagram />
-                    </span>
-
-                    <span className="brand-logo__name">SnapSphere</span>
+                    <div className="reg-brand">
+                        <span className="reg-brand__logo">S</span>
+                        <span className="reg-brand__name">SnapSphere</span>
+                    </div>
                 </Link>
 
                 {/* Hero Content */}
@@ -93,22 +92,22 @@ const Login = () => {
 
                         <div className="login-collage__images">
                             <img
-                             src="/loginpageImg.jfif"
+                                src="/images/loginpageImg.jfif"
                                 alt="A memorable moment"
                             />
 
                             <img
-                               src="/loginpageImg1.jfif"
+                                src="/images/loginpageImg1.jfif"
                                 alt="Coffee moments"
                             />
 
                             <img
-                               src="/loginpageImg2.jfif"
+                                src="/images/loginpageImg2.jfif"
                                 alt="Friends spending time together"
                             />
 
                             <img
-                               src="/loginpageImg3.jfif"
+                                src="/images/loginpageImg3.jfif"
                                 alt="A happy dog"
                             />
                         </div>
@@ -136,12 +135,9 @@ const Login = () => {
                 <div className="login-container">
 
                     {/* Logo - MOBILE */}
-                    <Link to="/" className="brand-logo brand-logo--mobile">
-                        <span className="brand-logo__icon">
-                            <FaInstagram />
-                        </span>
-
-                        <span className="brand-logo__name">SnapSphere</span>
+                    <Link to="/" className="reg-brand reg-brand--mobile">
+                        <span className="reg-brand__logo">S</span>
+                        <span className="reg-brand__name">SnapSphere</span>
                     </Link>
 
                     {/* Heading */}

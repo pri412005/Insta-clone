@@ -8,7 +8,6 @@ import {
     logout,
     verifyUser,
     updateProfileApi,
-    getAllUsersApi,
     getUserByIdApi
 } from '../services/auth.api'
 
