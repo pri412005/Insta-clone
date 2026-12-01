@@ -1,49 +1,50 @@
 .left-sidebar {
-    width: 220px;
-    padding: 20px 16px;
-    border-right: 1px solid #e5e7eb;
-    background: #fafafa;
-    height: calc(100vh - 60px);
+  --navbar-height: 68px;
+  width: 250px;
+  height: calc(100vh - var(--navbar-height));
+  position: sticky;
+  top: var(--navbar-height);
+  overflow-y: auto;          // chhoti screen par sidebar ke andar scroll ho
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #f1f1fb;
+  border-right: 1px solid #e3e3ef;
+
+  .menu-top {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    position: sticky;
-    top: 60px;
-    height: calc(100vh - 60px);
-}
+    gap: 4px;
+  }
 
-/* menu item */
-
-.menu-item {
+  .menu-item {
     display: flex;
     align-items: center;
     gap: 14px;
-    padding: 10px 14px;
+    padding: 12px 14px;
     border-radius: 10px;
+    color: #1f2433;
+    font-size: 16px;
     text-decoration: none;
-    color: #374151;
-    font-size: 15px;
-    font-weight: 500;
-    transition: all 0.2s ease;
-}
+    transition: background 0.2s;
+    svg {
+      font-size: 22px;
+    }
 
-/* icon size */
+    &:hover {
+      background: #e4e6f8;
+    }
 
-.menu-item svg {
-    font-size: 20px;
-}
+    &.active {
+      background: #d6e0fb;
+      color: #3b5bdb;
+    }
+  }
 
-/* hover */
-
-.menu-item:hover {
-    background: #f3f4f6;
-    color: #2563eb;
-}
-
-/* active route */
-
-.menu-item.active {
-    background: #e8f0fe;
-    color: #2563eb;
-    font-weight: 600;
+  .divider {
+    height: 1px;
+    background: #d9dbe8;
+    margin: 12px 0;
+  }
 }

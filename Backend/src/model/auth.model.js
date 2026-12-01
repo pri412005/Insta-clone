@@ -5,13 +5,16 @@ const authSchema = new mongoose.Schema({
     username: {
         type: String,
         required: true,
-        unique: true
+        lowercase: true,
+        unique: true,
+        trim: true
     },
     email: {
         type: String,
         required: true,
         unique: true,
-        lowercase: true
+        lowercase: true,
+        trim: true
     },
     password: {
         type: String,
@@ -42,7 +45,9 @@ const authSchema = new mongoose.Schema({
 
 
 authSchema.pre("save", async function () {
-    if (!this.isModified("password")) return;
+    if (!this.isModified("password") || this.$locals.passwordIsHashed) {
+        return;
+    }
     this.password = await bcrypt.hash(this.password, 10);
 });
 
@@ -50,6 +55,7 @@ authSchema.pre("save", async function () {
 authSchema.methods.comparePassword = async function (enteredPassword) {
     return bcrypt.compare(enteredPassword, this.password);
 };
+
 
 const authModel = mongoose.model("User", authSchema);
 export default authModel;

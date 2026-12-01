@@ -1,3 +1,4 @@
+
 export function validateFields(fields) {
     let errors = {}
 

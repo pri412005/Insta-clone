@@ -9,6 +9,7 @@ import {
 import { forgotPasswordValidation } from "../validators/forgotPasswordValidation.js";
 import { verifyForgotPasswordValidation } from "../validators/verifyForgotPasswordValidation.js";
 import { resetPasswordValidation } from "../validators/resetPasswordValidation.js";
+import { otpRateLimiter } from "../utils/otpRateLimiter.js";
 
 import { validate } from "../middleware/validator.middleware.js";
 
@@ -18,6 +19,7 @@ forgotPasswordRouter.post(
     "/forgot-password",
     forgotPasswordValidation,
     validate,
+    otpRateLimiter,
     forgotPassword
 );
 

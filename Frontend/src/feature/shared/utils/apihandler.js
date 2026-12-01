@@ -16,7 +16,7 @@ export const handleApi = async ({
             setErrors?.({ api: message })
             toast.error(message)
 
-            throw new Error(message)   
+            throw new Error(message)
         }
 
         if (onSuccess) {
@@ -35,6 +35,7 @@ export const handleApi = async ({
             })
             toast.error(message)
         }
+        throw error;
     }
 
     finally {

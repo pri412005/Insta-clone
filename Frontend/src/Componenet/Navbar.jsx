@@ -1,25 +1,33 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import {
   FiSearch,
   FiPlusSquare,
   FiBell,
+  FiHome,
+  FiMail,
   FiUser,
   FiChevronDown,
-  FiLogOut
+  FiLogOut,
 } from "react-icons/fi";
 
 import "../feature/shared/style/navbar.scss";
 import { useNotification } from "../feature/notification/hook/useNotification";
-import { useAuth } from "../feature/auth/hook/useAuth"
-import { socket } from "../socket/socket";
-import { usefollow } from "../feature/follow/hook/usefollow.js";
+import { useAuth } from "../feature/auth/hook/useAuth";
 
 const Navbar = () => {
   const navigate = useNavigate();
-  const { unreadCount, handleGetUnreadCount, } = useNotification();
-  const { handleLogout, authLoading } = useAuth()
+  const location = useLocation();
+
+  const { unreadCount } = useNotification();
+  const { handleLogout, authLoading } = useAuth();
+
   const [showMenu, setShowMenu] = useState(false);
+  const [searchText, setSearchText] = useState("");
+
+  const unreadMessages = 0;
+
+  const isHome = location.pathname === "/" || location.pathname === "/home";
 
   const onLogout = async () => {
     const result = await handleLogout();
@@ -28,6 +36,13 @@ const Navbar = () => {
       setShowMenu(false);
       navigate("/login", { replace: true });
     }
+  };
+
+  const onSearchSubmit = (e) => {
+    e.preventDefault();
+    const query = searchText.trim();
+    if (!query) return;
+    navigate(`/search?q=${encodeURIComponent(query)}`);
   };
 
   useEffect(() => {
@@ -45,21 +60,34 @@ const Navbar = () => {
 
   return (
     <nav className="navbar">
-
-      <div className="logo">
-        <img src="/logo.png" alt="Pixora logo" className="logo-img" />
-        <span>Pixora</span>
+      {/* Brand */}
+      <div className="reg-brand" onClick={() => navigate("/")}>
+        <span className="reg-brand__logo">S</span>
+        <span className="reg-brand__name">SnapSphere</span>
       </div>
 
-      <div className="nav-actions">
+      {/* Search bar */}
+      <form className="nav-search" onSubmit={onSearchSubmit} role="search">
+        <FiSearch className="nav-search__icon" />
+        <input
+          type="text"
+          className="nav-search__input"
+          placeholder="Search photos, people, tags"
+          value={searchText}
+          onChange={(e) => setSearchText(e.target.value)}
+          aria-label="Search"
+        />
+      </form>
 
+      {/* Actions */}
+      <div className="nav-actions">
         <button
           type="button"
-          className="icon-btn search-trigger"
-          aria-label="Open search"
-          onClick={() => navigate("/search")}
+          className={`icon-btn ${isHome ? "active" : ""}`}
+          aria-label="Home"
+          onClick={() => navigate("/")}
         >
-          <FiSearch />
+          <FiHome />
         </button>
 
         <button
@@ -71,7 +99,6 @@ const Navbar = () => {
           <FiPlusSquare />
         </button>
 
-
         <button
           type="button"
           className="icon-btn notification-btn"
@@ -79,10 +106,19 @@ const Navbar = () => {
           onClick={() => navigate("/notifications")}
         >
           <FiBell />
+          {unreadCount > 0 && <span className="notification-dot" />}
+        </button>
 
-          {unreadCount > 0 && (
+        <button
+          type="button"
+          className="icon-btn message-btn"
+          aria-label="Messages"
+          onClick={() => navigate("/messages")}
+        >
+          <FiMail />
+          {unreadMessages > 0 && (
             <span className="notification-badge">
-              {unreadCount}
+              {unreadMessages > 99 ? "99+" : unreadMessages}
             </span>
           )}
         </button>
@@ -110,11 +146,7 @@ const Navbar = () => {
                 <FiUser />
                 View Profile
               </button>
-              <button
-                type="button"
-                disabled={authLoading}
-                onClick={onLogout}
-              >
+              <button type="button" disabled={authLoading} onClick={onLogout}>
                 <FiLogOut />
                 {authLoading ? "Logging out..." : "Logout"}
               </button>
@@ -122,7 +154,6 @@ const Navbar = () => {
           )}
         </div>
       </div>
-
     </nav>
   );
 };

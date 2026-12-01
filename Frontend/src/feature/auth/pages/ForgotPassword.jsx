@@ -1,8 +1,7 @@
-import React, { useState } from "react";
+import  { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useForgotPassword } from "../hook/useForgotPassword";
 import "../style/ForgotPassword.scss";
-import ForgotVerifyOTP from "../pages/ForgotVerifyOTP";
  
 
 const MailIcon = () => (

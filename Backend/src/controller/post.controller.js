@@ -17,11 +17,6 @@ const imagekit = new Imagekit({
 })
 
 export const createPost = asyncHandler(async (req, res, next) => {
-
-  if (!req.files || req.files.length === 0) {
-    return next(new AppError("At least one image is required", 400));
-  }
-
   const imageUrls = [];
 
   for (const file of req.files) {
@@ -48,7 +43,6 @@ export const createPost = asyncHandler(async (req, res, next) => {
 });
 export const deletePost = asyncHandler(async (req, res, next) => {
   const { postId } = req.params;
-  console.log("params:", req.params);
 
   const post = await postModel.findById(postId);
 
@@ -252,6 +246,6 @@ export const getExploreFeed = asyncHandler(async (req, res) => {
   res.status(200).json({
     status: true,
     data: posts,
-    
+
   });
 });

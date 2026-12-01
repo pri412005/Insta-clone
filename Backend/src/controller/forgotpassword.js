@@ -11,71 +11,80 @@ import crypto from "crypto";
 export const forgotPassword = asyncHandler(async (req, res) => {
     const { email } = req.body
     const normalizedEmail = email.trim().toLowerCase();
-    const isexisting = await authModel.findOne({
-        email: normalizedEmail
-    });
-    if (!isexisting) {
-        return res.status(200).json({
+    let cooldownAcquired = false;
+    try {
+
+        const isexisting = await authModel.findOne({
+            email: normalizedEmail
+        });
+        if (!isexisting) {
+            return res.status(200).json({
+                success: true,
+                message: "If an account exists with this email, an OTP has been sent."
+            });
+        }
+        const username = isexisting.username;
+        const cooldownKey = `forgot:cooldown:${normalizedEmail}`;
+
+        const cooldown = await redis.set(
+            cooldownKey,
+            "EX",
+            60,
+            "NX"
+        );
+
+        if (!cooldown) {
+            const remainingTime = await redis.ttl(cooldownKey);
+
+            return res.status(429).json({
+                success: false,
+                message: `Please wait ${remainingTime} seconds before requesting another OTP.`
+            });
+        }
+        cooldownAcquired = true;
+        const otp = otpGenerator.generate(6, {
+            digits: true,
+            lowerCaseAlphabets: false,
+            upperCaseAlphabets: false,
+            specialChars: false
+        });
+
+        const hashedOTP = await bcrypt.hash(otp, 10);
+        await redis.set(
+            `forgot:otp:${normalizedEmail}`,
+            JSON.stringify({ otp: hashedOTP }),
+            "EX",
+            300
+        );
+
+
+        try {
+            await sendEmail({
+                to: normalizedEmail,
+                subject: "Verify Your Email - SnapSphere",
+                html: otpTemplate(username, otp)
+            });
+        } catch (error) {
+            await redis.del(
+                `forgot:otp:${normalizedEmail}`,
+                `forgot:cooldown:${normalizedEmail}`
+            );
+        }
+
+        res.status(200).json({
             success: true,
             message: "If an account exists with this email, an OTP has been sent."
         });
-    }
-    const username = isexisting.username;
-    const cooldown = await redis.get(`forgot:cooldown:${normalizedEmail}`);
-    if (cooldown) {
-        const remainingTime = await redis.ttl(`forgot:cooldown:${normalizedEmail}`);
-
-        return res.status(429).json({
-            success: false,
-            message: `Please wait ${remainingTime} seconds before requesting another OTP.`
-        });
-    }
-    const otp = otpGenerator.generate(6, {
-        digits: true,
-        lowerCaseAlphabets: false,
-        upperCaseAlphabets: false,
-        specialChars: false
-    });
-    console.log(otp);
-
-
-    const hashedOTP = await bcrypt.hash(otp, 10);
-    await redis.set(
-        `forgot:otp:${normalizedEmail}`,
-        JSON.stringify({ otp: hashedOTP }),
-        "EX",
-        300
-    );
-
-    try {
-        await redis.set(
-            `forgot:cooldown:${normalizedEmail}`,
-            "true",
-            "EX",
-            60);
-    } catch (err) {
-        await redis.del(`forgot:otp:${normalizedEmail}`);
-        throw err;
-    }
-
-    try {
-        await sendEmail({
-            to: email,
-            subject: "Verify Your Email - SnapSphere",
-            html: otpTemplate(username, otp)
-        });
     } catch (error) {
-        await redis.del(
-            `forgot:otp:${normalizedEmail}`,
-            `forgot:cooldown:${normalizedEmail}`
-        );
+        if (cooldownAcquired) {
+            await redis.del(
+                `forgot:otp:${normalizedEmail}`,
+                `forgot:cooldown:${normalizedEmail}`
+            );
+        }
+
         throw error;
     }
-
-    res.status(200).json({
-        success: true,
-        message: "OTP sent successfully to your email"
-    });
 
 })
 export const verifyForgotPasswordOTP = asyncHandler(async (req, res, next) => {

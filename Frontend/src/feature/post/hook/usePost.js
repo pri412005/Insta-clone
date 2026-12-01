@@ -30,7 +30,7 @@ export const usePost = () => {
 
             setFeed((prev) => [
                 {
-                    ...data.post,
+                    ...data.data,
                     isLiked: false,
                     likesCount: 0
                 },

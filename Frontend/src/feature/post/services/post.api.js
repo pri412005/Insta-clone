@@ -9,11 +9,7 @@ export async function getFeed() {
     return response.data
 }
 export async function createPost(formData) {
-    const res = await api.post("/", formData, {
-        headers: {
-            "Content-Type": "multipart/form-data"
-        }
-    });
+    const res = await api.post("/create", formData);
     return res.data;
 }
 export async function deletePostApi(postId) {

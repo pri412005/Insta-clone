@@ -1,26 +1,40 @@
 import React, { useEffect, useState, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { FiSearch } from "react-icons/fi";
 import FormGroup from "./FormGroup";
 import { getAllUsersApi } from "../feature/auth/services/auth.api";
-import PageHeader from "../Componenet/Pageheader"
+import PageHeader from "../Componenet/Pageheader";
 import "../feature/auth/style/searchBarPage.scss";
 
+
+const DEFAULT_AVATAR =
+    "data:image/svg+xml;utf8," +
+    encodeURIComponent(
+        `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150'>
+            <rect width='150' height='150' fill='#e5e7eb'/>
+            <circle cx='75' cy='58' r='26' fill='#9ca3af'/>
+            <ellipse cx='75' cy='130' rx='46' ry='34' fill='#9ca3af'/>
+        </svg>`
+    );
+
 const SearchBarPage = () => {
-    const [search, setSearch] = useState("");
+    const [searchParams, setSearchParams] = useSearchParams();
+    const urlQuery = searchParams.get("q") || "";
+
+    const [search, setSearch] = useState(urlQuery);
     const [users, setUsers] = useState([]);
     const [loading, setLoading] = useState(false);
 
-    const activeSearchText = useRef(""); 
+    const activeSearchText = useRef("");
     const navigate = useNavigate();
 
     const handleGetAllUsers = async (searchText = "", page = 1, limit = 10) => {
         try {
             setLoading(true);
-            activeSearchText.current = searchText; 
+            activeSearchText.current = searchText;
 
             const data = await getAllUsersApi(searchText, page, limit);
-   
+
             if (activeSearchText.current === searchText) {
                 if (data?.users) {
                     setUsers(data.users);
@@ -37,8 +51,13 @@ const SearchBarPage = () => {
         }
     };
 
+    // Navbar se (ya URL se) query change ho to input bhi update ho
     useEffect(() => {
+        setSearch(urlQuery);
+    }, [urlQuery]);
 
+    // Debounced search
+    useEffect(() => {
         if (!search.trim()) {
             setUsers([]);
             setLoading(false);
@@ -53,9 +72,16 @@ const SearchBarPage = () => {
         return () => clearTimeout(delay);
     }, [search]);
 
+    // Page ke input se type karne par URL bhi update ho
+    const handleSearchChange = (e) => {
+        const value = e.target.value;
+        setSearch(value);
+        setSearchParams(value ? { q: value } : {}, { replace: true });
+    };
+
     return (
         <div className="search-page">
-          <PageHeader/>
+            <PageHeader />
 
             <div className="search-header">
                 <h2>Search</h2>
@@ -72,7 +98,7 @@ const SearchBarPage = () => {
                         type="text"
                         placeholder="Search username..."
                         value={search}
-                        onChange={(e) => setSearch(e.target.value)}
+                        onChange={handleSearchChange}
                     />
                 </div>
             </div>
@@ -81,7 +107,10 @@ const SearchBarPage = () => {
                 <p className="empty-text">No results found.</p>
             )}
 
-            <div className="search-results" style={{ opacity: loading ? 0.7 : 1, transition: 'opacity 0.15s ease' }}>
+            <div
+                className="search-results"
+                style={{ opacity: loading ? 0.7 : 1, transition: "opacity 0.15s ease" }}
+            >
                 {users.map((user) => (
                     <div
                         key={user._id}
@@ -90,14 +119,14 @@ const SearchBarPage = () => {
                     >
                         <div className="avatar">
                             <img
-                                src={user.profileImage || "https://via.placeholder.com/150"}
+                                src={user.profileImage || DEFAULT_AVATAR}
                                 alt={user.username}
                             />
                         </div>
 
                         <div className="user-info">
                             <h4>{user.username}</h4>
-                            <p>{user.email || `@${user.username}`}</p>
+                            <p>@{user.username}</p>
                         </div>
                     </div>
                 ))}

@@ -10,6 +10,12 @@ export async function register({ email, username, password }) {
     })
     return res.data
 }
+export async function registerResetOTP({ email }) {
+    const res = await api.post("/otp/resend-register-otp", {
+        email
+    })
+    return res.data
+}
 export async function verifyUser({ email, otp }) {
     const res = await api.post("/otp/verify-otp", {
         email, otp

@@ -2,6 +2,8 @@ import express from "express";
 import identifyUser from "../middleware/auth.middleware.js";
 import multer from "multer";
 import { createPost, getUserPosts, getPostDetailsController, getFeed, deletePost, toggleLikePost, toggleSavePost, getExploreFeed } from "../controller/post.controller.js";
+import { validate } from "../middleware/validator.middleware.js";
+import { createPostValidator } from "../validators/post.validator.js";
 
 const fileFilter = (req, file, cb) => {
 
@@ -23,12 +25,20 @@ const upload = multer({
     storage: multer.memoryStorage(),
     fileFilter,
     limits: {
-        fileSize: 5 * 1024 * 1024
+        fileSize: 10 * 1024 * 1024,
+        files: 10
     }
 });
 const postRoutes = express.Router();
 
-postRoutes.post("/", identifyUser, upload.array("images"), createPost)
+postRoutes.post(
+    "/create",
+    identifyUser,
+    upload.array("images"),
+    createPostValidator,
+    validate,
+    createPost
+);
 postRoutes.delete("/delete/:postId", identifyUser, deletePost)
 postRoutes.get("/", identifyUser, getUserPosts)
 postRoutes.get("/details/:postid", identifyUser, getPostDetailsController)

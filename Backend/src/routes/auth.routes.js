@@ -6,8 +6,9 @@ import { registerValidation, loginValidation } from "../validators/auth.validato
 import { sendOTPForRegistration, loginController, logoutController, getCurrentUser, updateProfile, getAllUsers, getUserById } from "../controller/auth.controller.js";
 import { validate } from "../middleware/validator.middleware.js";
 import { upload } from "../middleware/upload.js";
+import { otpRateLimiter } from "../utils/otpRateLimiter.js";
 
-authRoutes.post("/register", registerValidation, validate, sendOTPForRegistration);
+authRoutes.post("/register", registerValidation, validate,otpRateLimiter, sendOTPForRegistration);
 authRoutes.post("/login", loginValidation, validate, loginController);
 authRoutes.post("/logout", logoutController);
 authRoutes.get("/getCurrentUser", identifyUser, getCurrentUser);

@@ -8,6 +8,7 @@ import AppError from "../utils/AppError.js";
 import ImageKit from "imagekit";
 import PostModel from "../model/post.model.js";
 import followModel from "../model/follow.model.js";
+import bcrypt from "bcrypt"
 
 const imagekit = new ImageKit({
     publicKey: process.env.IMAGEKIT_PUBLIC_KEY,
@@ -21,6 +22,7 @@ export const sendOTPForRegistration = asyncHandler(async (req, res, next) => {
     if (!email || !username || !password) {
         return next(new AppError("All fields are required", 400));
     }
+    const hashedPassword = await bcrypt.hash(password, 10);
     const existingUser = await authModel.findOne({
         $or: [
             { email: email },
@@ -33,8 +35,7 @@ export const sendOTPForRegistration = asyncHandler(async (req, res, next) => {
             409
         ));
     }
-
-    await sendOTP(email, username, password);
+    await sendOTP(email, username,hashedPassword);
 
     res.status(200).json({
         success: true,
@@ -151,7 +152,7 @@ export const getAllUsers = asyncHandler(async (req, res, next) => {
             totalUsers: 0,
             totalPages: 0,
             currentPage: Number(page),
-            users: [] 
+            users: []
         });
     }
 
@@ -164,14 +165,14 @@ export const getAllUsers = asyncHandler(async (req, res, next) => {
         $or: [
             {
                 username: {
-                    $regex: search.trim(), 
+                    $regex: search.trim(),
                     $options: "i"
                 }
             }
         ]
     };
 
-  
+
     const [users, totalUsers] = await Promise.all([
         authModel.find(query).select("-password").skip(skip).limit(limitNumber).lean(),
         authModel.countDocuments(query)

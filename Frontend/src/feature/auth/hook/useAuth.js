@@ -4,6 +4,7 @@ import { AuthContext } from '../context/auth.context'
 import {
     login,
     register,
+    registerResetOTP,
     getCurrentUser,
     logout,
     verifyUser,
@@ -73,7 +74,19 @@ export const useAuth = () => {
         })
 
     }
+    const handleResendOTP = async (formData) => {
+        return handleApi({
 
+            apiCall: () => registerResetOTP(formData),
+
+            setLoading: setAuthLoading,
+
+            setErrors,
+
+            errorMessage: "Registration ResendOTP failed"
+
+        })
+    }
     const handleVerifyUser = async (formData) => {
 
         return handleApi({
@@ -214,6 +227,7 @@ export const useAuth = () => {
 
         handleLogin,
         handleRegister,
+        handleResendOTP,
         handleVerifyUser,
         handleLogout,
         handleUpdateProfile,
