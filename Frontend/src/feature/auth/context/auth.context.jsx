@@ -1,4 +1,5 @@
-import { createContext, useState } from 'react'
+import { createContext, useEffect, useState } from 'react'
+import { getCurrentUser } from '../services/auth.api'
 
 export const AuthContext = createContext()
 
@@ -12,12 +13,27 @@ export const AuthProvider = ({ children }) => {
 
     const [profileLoading, setProfileLoading] = useState(false)
 
-    const [errors, setErrors] = useState({})
-
     const [profilePosts, setProfilePosts] = useState([])
 
     const [search, setSearch] = useState("")
 
+
+    const handlegetCurrentUser = async () => {
+        try {
+            const data = await getCurrentUser()
+            setUser(data.user)
+
+        } catch (error) {
+            if (error?.response?.status === 401) {
+                setUser(null)
+            }
+        } finally {
+            setAuthLoading(false)
+        }
+    }
+    useEffect(() => {
+        handlegetCurrentUser()
+    }, [])
 
     return (
 
@@ -36,15 +52,11 @@ export const AuthProvider = ({ children }) => {
                 profileLoading,
                 setProfileLoading,
 
-                errors,
-                setErrors,
-
                 search,
                 setSearch,
 
                 profilePosts,
                 setProfilePosts,
-
 
             }}
         >

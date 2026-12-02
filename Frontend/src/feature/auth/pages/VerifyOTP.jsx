@@ -1,7 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../hook/useAuth'
-import { verifyUser } from '../services/auth.api'
 import { useFormHandler } from '../hook/useformhandler'
 import "../style/verifyotp.scss"
 
@@ -9,12 +8,15 @@ const OTP_LENGTH = 6
 const RESEND_SECONDS = 30
 
 const VerifyOTP = () => {
-    const { setUser, errors, setErrors, loading, setLoading,handleResendOTP } = useAuth()
-    const submit = useFormHandler(verifyUser, setErrors, setLoading)
-    const navigate = useNavigate()
-    const location = useLocation()
+    const { handleVerifyUser, handleResendOTP, authLoading } = useAuth();
 
-    const [email] = useState(location.state?.email || "")
+    const [errors, setErrors] = useState({});
+    const submit = useFormHandler(handleVerifyUser, setErrors);
+
+    const navigate = useNavigate();
+    const location = useLocation();
+
+    const email = location.state?.email || "";
     const [otp, setOtp] = useState(Array(OTP_LENGTH).fill(""))
     const [timer, setTimer] = useState(RESEND_SECONDS)
     const inputsRef = useRef([])
@@ -65,25 +67,20 @@ const VerifyOTP = () => {
     }
 
     async function handleSubmit(e) {
-        e.preventDefault()
+        e.preventDefault();
 
         await submit(
             { email, otp: otp.join("").trim() },
-            (data) => {
-                try {
-                    setUser(data.user)
-                    navigate("/")
-                } catch (err) {
-                    console.error("onSuccess error:", err)
-                }
-            }
-        )
+            () => navigate("/")
+        );
     }
 
-    const handleResend = async () => {
-        if (timer > 0 ||loading || !email) return;
 
-        const res = await handleResendOTP({email});
+    const handleResend = async () => {
+
+        if (timer > 0 || authLoading || !email) return;
+
+        const res = await handleResendOTP({ email }, setErrors);
 
         if (res?.success) {
             setOtp(Array(OTP_LENGTH).fill(""));
@@ -96,8 +93,6 @@ const VerifyOTP = () => {
         <main className="verifyotp-page">
             <div className="verify-card">
 
-                {/* Logo */}
-                {/* Logo */}
                 <div className="brand">
                     <span className="brand-icon">S</span>
                     <span className="brand-name">SnapSphere</span>
@@ -142,10 +137,10 @@ const VerifyOTP = () => {
                     <button
                         type="submit"
                         className="verify-btn"
-                        disabled={loading || otp.join("").length < OTP_LENGTH}
+                        disabled={authLoading || otp.join("").length < OTP_LENGTH}
                     >
-                        {loading ? "Verifying..." : "Verify Account"}
-                        {!loading && (
+                        {authLoading ? "Verifying..." : "Verify Account"}
+                        {!authLoading && (
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                 <path d="m9 18 6-6-6-6" />
                             </svg>
@@ -155,7 +150,7 @@ const VerifyOTP = () => {
 
                 <p className="resend">
                     Didn't receive the code?{" "}
-                    <button type="button" onClick={handleResend} disabled={timer > 0}>
+                    <button type="button" onClick={handleResend} disabled={timer > 0 || authLoading || !email}>
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M21 12a9 9 0 0 0-15-6.7L3 8" />
                             <path d="M3 3v5h5" />

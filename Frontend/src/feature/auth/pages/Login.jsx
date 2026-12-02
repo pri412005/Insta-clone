@@ -14,20 +14,21 @@ import { useAuth } from "../hook/useAuth";
 import { useFormHandler } from "../hook/useformhandler";
 import "../style/login.scss"
 
-const Login = () => {
-    const { handleLogin, errors, setErrors, loading, setLoading } = useAuth();
 
-    const submit = useFormHandler(handleLogin, setErrors, setLoading);
+const Login = () => {
+    const { handleLogin, authLoading } = useAuth();
+    const [errors, setErrors] = useState({});
+    const submit = useFormHandler(handleLogin, setErrors);
     const navigate = useNavigate();
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
 
+
     async function handleSubmit(e) {
         e.preventDefault();
-
-        submit({ email, password }, () => navigate("/"));
+       await submit({ email, password }, () => navigate("/"));
     }
 
     function handleGoogleLogin() {
@@ -219,10 +220,10 @@ const Login = () => {
                         {/* Login Button */}
                         <button
                             type="submit"
-                            disabled={loading}
+                            disabled={authLoading}
                             className="login-button"
                         >
-                            {loading ? "Logging in..." : "Log in"}
+                            {authLoading ? "Logging in..." : "Log in"}
                         </button>
 
                     </form>

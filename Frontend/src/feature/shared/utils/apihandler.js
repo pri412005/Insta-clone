@@ -1,5 +1,6 @@
-import { getErrorMessage } from "./errorHandler"
+import { getErrorMessage } from "./errorHandler";
 import toast from "react-hot-toast";
+
 export const handleApi = async ({
     apiCall,
     setLoading,
@@ -8,37 +9,27 @@ export const handleApi = async ({
     errorMessage = "Something went wrong"
 }) => {
     try {
-        setLoading?.(true)
-        const data = await apiCall()
+        setLoading?.(true);
+
+        const data = await apiCall();
+
         if (data?.success === false) {
-            const message = data.message || errorMessage
-
-            setErrors?.({ api: message })
-            toast.error(message)
-
-            throw new Error(message)
+            throw new Error(data.message || errorMessage);
         }
 
-        if (onSuccess) {
-            onSuccess(data)
-        }
+        onSuccess?.(data);
 
-        return data
+        return data;
 
     } catch (error) {
+        const message = getErrorMessage(error, errorMessage);
 
-        if (setErrors) {
-            const message = getErrorMessage(error, errorMessage)
+        setErrors?.({ api: message });
+        toast.error(message);
 
-            setErrors({
-                api: message
-            })
-            toast.error(message)
-        }
         throw error;
-    }
 
-    finally {
-        setLoading?.(false)
+    } finally {
+        setLoading?.(false);
     }
-}
+};

@@ -8,6 +8,7 @@ import AppError from "../utils/AppError.js";
 import ImageKit from "imagekit";
 import PostModel from "../model/post.model.js";
 import followModel from "../model/follow.model.js";
+import { WINDOW_SECONDS } from "../middleware/loginRateLimiter.js";
 import bcrypt from "bcrypt"
 
 const imagekit = new ImageKit({
@@ -35,7 +36,7 @@ export const sendOTPForRegistration = asyncHandler(async (req, res, next) => {
             409
         ));
     }
-    await sendOTP(email, username,hashedPassword);
+    await sendOTP(email, username, hashedPassword);
 
     res.status(200).json({
         success: true,
@@ -48,16 +49,36 @@ export const loginController = asyncHandler(async (req, res, next) => {
     if (!email || !password) {
         return next(new AppError("Email and password required", 400));
     }
+    const normalizedEmail = email.trim().toLowerCase();
+    const emailKey = `login:email:${normalizedEmail}`;
 
     const user = await authModel
-        .findOne({ email: email.toLowerCase() })
+        .findOne({ email: normalizedEmail })
         .select("+password");
 
-    if (!user) return next(new AppError("Invalid email or password", 401));
-    if (!user.isVerified) return next(new AppError("Please verify your account first", 401));
+    if (!user) {
+        const attempts = await redis.incr(emailKey);
+
+        if (attempts === 1) {
+            await redis.expire(emailKey, WINDOW_SECONDS);
+        }
+
+        return next(new AppError("Invalid email or password", 401));
+    }
 
     const isMatch = await user.comparePassword(password);
-    if (!isMatch) return next(new AppError("Invalid email or password", 401));
+
+    if (!isMatch) {
+        const attempts = await redis.incr(emailKey);
+
+        if (attempts === 1) {
+            await redis.expire(emailKey, WINDOW_SECONDS);
+        }
+
+        return next(new AppError("Invalid email or password", 401));
+    }
+    await redis.del(emailKey);
+    if (!user.isVerified) return next(new AppError("Please verify your account first", 401));
 
     const token = generateToken(user._id);
     res.cookie("token", token, {

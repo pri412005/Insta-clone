@@ -65,7 +65,7 @@ export const sendOTP = async (email, username, password = null) => {
             "EX",
             300
         );
-
+        await redis.del(`insta:otp_attempts:${email}`);
         try {
             await sendEmail({
                 to: email,

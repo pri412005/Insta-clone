@@ -1,9 +1,7 @@
-
 import { validateFields } from "../utils/valiadation";
-import { getErrorMessage } from "../../shared/utils/errorHandler";
 import toast from "react-hot-toast";
 
-export const useFormHandler = (apiFunction, setErrors, setLoading) => {
+export const useFormHandler = (apiFunction, setErrors) => {
     return async (fields, onSuccess) => {
         const validationErrors = validateFields(fields);
 
@@ -12,11 +10,10 @@ export const useFormHandler = (apiFunction, setErrors, setLoading) => {
             return;
         }
 
-        try {
-            setLoading?.(true);
-            setErrors({});
+        setErrors({});
 
-            const data = await apiFunction(fields);
+        try {
+            const data = await apiFunction(fields, setErrors);
 
             if (!data) return;
 
@@ -27,16 +24,7 @@ export const useFormHandler = (apiFunction, setErrors, setLoading) => {
             onSuccess?.(data);
 
         } catch (error) {
-            const message = getErrorMessage(error);
-
-            setErrors({
-                api: message
-            });
-
-            toast.error(message);
-
-        } finally {
-            setLoading?.(false);
+            return;
         }
     };
 };

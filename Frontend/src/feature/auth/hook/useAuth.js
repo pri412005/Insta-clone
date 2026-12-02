@@ -1,11 +1,10 @@
-import { useContext, useEffect } from 'react'
+import { useContext } from 'react'
 import { AuthContext } from '../context/auth.context'
 
 import {
     login,
     register,
     registerResetOTP,
-    getCurrentUser,
     logout,
     verifyUser,
     updateProfileApi,
@@ -26,9 +25,6 @@ export const useAuth = () => {
         profileLoading,
         setProfileLoading,
 
-        errors,
-        setErrors,
-
         profileUser,
         setProfileUser,
 
@@ -37,29 +33,8 @@ export const useAuth = () => {
 
     } = useContext(AuthContext)
 
-    const handlegetCurrentUser = async () => {
 
-        try {
-
-            const data = await getCurrentUser()
-
-            setUser(data.user)
-
-        } catch (error) {
-
-            if (error?.response?.status === 401) {
-                setUser(null)
-            }
-
-        } finally {
-
-            setAuthLoading(false)
-
-        }
-
-    }
-
-    const handleRegister = async (formData) => {
+    const handleRegister = async (formData, setErrors) => {
 
         return handleApi({
 
@@ -74,7 +49,7 @@ export const useAuth = () => {
         })
 
     }
-    const handleResendOTP = async (formData) => {
+    const handleResendOTP = async (formData, setErrors) => {
         return handleApi({
 
             apiCall: () => registerResetOTP(formData),
@@ -87,27 +62,18 @@ export const useAuth = () => {
 
         })
     }
-    const handleVerifyUser = async (formData) => {
-
+    const handleVerifyUser = async (formData, setErrors) => {
         return handleApi({
-
             apiCall: () => verifyUser(formData),
-
             setLoading: setAuthLoading,
-
+            setErrors,
             onSuccess: (data) => {
-
                 setUser(data.user)
-
             },
-
             errorMessage: "OTP verification failed"
-
         })
-
     }
-
-    const handleLogin = async (formData) => {
+    const handleLogin = async (formData, setErrors) => {
 
         return handleApi({
 
@@ -120,7 +86,6 @@ export const useAuth = () => {
             onSuccess: (data) => {
 
                 setUser(data.user)
-
             },
 
             errorMessage: "Login failed"
@@ -128,7 +93,6 @@ export const useAuth = () => {
         })
 
     }
-
     const handleLogout = async () => {
 
         return handleApi({
@@ -146,7 +110,6 @@ export const useAuth = () => {
         })
 
     }
-
     const handleUpdateProfile = async (formData) => {
 
         return handleApi({
@@ -168,7 +131,6 @@ export const useAuth = () => {
         })
 
     }
-
     const handleGetUserById = async (id) => {
 
         return handleApi({
@@ -199,11 +161,7 @@ export const useAuth = () => {
 
     }
 
-    useEffect(() => {
 
-        handlegetCurrentUser()
-
-    }, [])
 
     return {
 
@@ -211,13 +169,7 @@ export const useAuth = () => {
         setUser,
 
         authLoading,
-        setAuthLoading,
-
         profileLoading,
-        setProfileLoading,
-
-        errors,
-        setErrors,
 
         profileUser,
         setProfileUser,
@@ -232,7 +184,6 @@ export const useAuth = () => {
         handleLogout,
         handleUpdateProfile,
         handleGetUserById
-
     }
 
 }

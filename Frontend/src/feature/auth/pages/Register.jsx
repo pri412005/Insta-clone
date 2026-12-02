@@ -20,12 +20,12 @@ const PHOTOS = [
   "images/registerpageimg1.jpg",
   "images/registerpageimg2.jpg",
 ];
-
 const Register = () => {
-  const { handleRegister, errors, setErrors, loading, setLoading } = useAuth();
+  const { handleRegister, authLoading } = useAuth();
 
   const navigate = useNavigate();
-  const submit = useFormHandler(handleRegister, setErrors, setLoading);
+  const [errors, setErrors] = useState({});
+  const submit = useFormHandler(handleRegister, setErrors);
 
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
@@ -33,6 +33,7 @@ const Register = () => {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
+
 
   const clearError = (field) => {
     setErrors((prev) => {
@@ -45,7 +46,7 @@ const Register = () => {
 
   async function handleSubmit(e) {
     e.preventDefault();
-
+    console.log("clicked");
     if (password !== confirmPassword) {
       setErrors((prev) => ({
         ...prev,
@@ -54,7 +55,7 @@ const Register = () => {
       return;
     }
 
-    submit({ email, username, password }, () =>
+    await submit({ email, username, password }, () =>
       navigate("/verify-otp", { state: { email } })
     );
   }
@@ -221,6 +222,7 @@ const Register = () => {
                   onChange={(e) => {
                     setPassword(e.target.value);
                     clearError("password");
+                    clearError("confirmPassword");
                   }}
                 />
 
@@ -241,9 +243,8 @@ const Register = () => {
 
             {/* CONFIRM PASSWORD */}
             <div
-              className={`reg-field ${
-                errors?.confirmPassword ? "has-error" : ""
-              }`}
+              className={`reg-field ${errors?.confirmPassword ? "has-error" : ""
+                }`}
             >
               <div className="reg-field__box">
                 <FiLock className="reg-field__icon" />
@@ -278,9 +279,9 @@ const Register = () => {
             <button
               type="submit"
               className="reg-submit"
-              disabled={loading}
+              disabled={authLoading}
             >
-              {loading ? "Creating..." : "Create Account"}
+              {authLoading ? "Creating..." : "Create Account"}
             </button>
           </form>
 

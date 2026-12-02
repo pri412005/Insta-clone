@@ -1,5 +1,5 @@
 import redis from "../config/cache.js";
-import AppError from "./AppError.js";
+import AppError from "../utils/AppError.js";
 export async function otpRateLimiter(req, res, next) {
     try {
         const IP = req.ip;

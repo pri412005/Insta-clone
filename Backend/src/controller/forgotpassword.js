@@ -8,26 +8,32 @@ import bcrypt from "bcrypt";
 import AppError from "../utils/AppError.js";
 import crypto from "crypto";
 
-export const forgotPassword = asyncHandler(async (req, res) => {
-    const { email } = req.body
-    const normalizedEmail = email.trim().toLowerCase();
-    let cooldownAcquired = false;
-    try {
 
+export const forgotPassword = asyncHandler(async (req, res) => {
+    const { email } = req.body;
+    const normalizedEmail = email.trim().toLowerCase();
+
+    let cooldownAcquired = false;
+
+    try {
         const isexisting = await authModel.findOne({
             email: normalizedEmail
         });
+
         if (!isexisting) {
             return res.status(200).json({
                 success: true,
                 message: "If an account exists with this email, an OTP has been sent."
             });
         }
+
         const username = isexisting.username;
         const cooldownKey = `forgot:cooldown:${normalizedEmail}`;
+        const otpKey = `forgot:otp:${normalizedEmail}`;
 
         const cooldown = await redis.set(
             cooldownKey,
+            "true",
             "EX",
             60,
             "NX"
@@ -41,7 +47,9 @@ export const forgotPassword = asyncHandler(async (req, res) => {
                 message: `Please wait ${remainingTime} seconds before requesting another OTP.`
             });
         }
+
         cooldownAcquired = true;
+
         const otp = otpGenerator.generate(6, {
             digits: true,
             lowerCaseAlphabets: false,
@@ -50,43 +58,37 @@ export const forgotPassword = asyncHandler(async (req, res) => {
         });
 
         const hashedOTP = await bcrypt.hash(otp, 10);
+
         await redis.set(
-            `forgot:otp:${normalizedEmail}`,
+            otpKey,
             JSON.stringify({ otp: hashedOTP }),
             "EX",
             300
         );
 
+        await sendEmail({
+            to: normalizedEmail,
+            subject: "Verify Your Email - SnapSphere",
+            html: otpTemplate(username, otp)
+        });
 
-        try {
-            await sendEmail({
-                to: normalizedEmail,
-                subject: "Verify Your Email - SnapSphere",
-                html: otpTemplate(username, otp)
-            });
-        } catch (error) {
-            await redis.del(
-                `forgot:otp:${normalizedEmail}`,
-                `forgot:cooldown:${normalizedEmail}`
-            );
-        }
-
-        res.status(200).json({
+        return res.status(200).json({
             success: true,
             message: "If an account exists with this email, an OTP has been sent."
         });
+
     } catch (error) {
         if (cooldownAcquired) {
             await redis.del(
-                `forgot:otp:${normalizedEmail}`,
-                `forgot:cooldown:${normalizedEmail}`
+                otpKey,
+                cooldownKey
             );
         }
 
         throw error;
     }
+});
 
-})
 export const verifyForgotPasswordOTP = asyncHandler(async (req, res, next) => {
     const { email, otp } = req.body
     const normalizedEmail = email.trim().toLowerCase();

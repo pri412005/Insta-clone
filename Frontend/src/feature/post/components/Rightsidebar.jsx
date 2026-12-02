@@ -6,28 +6,23 @@ import { usePost } from "../hook/usePost";
 import { usefollow } from "../../follow/hook/usefollow";
 
 const Rightsidebar = () => {
-  const { user, handlegetCurrentUser, loading } = useAuth();
-  const { post, postsCount, handleGetUserPosts } = usePost()
+  const { user } = useAuth();
+  const {postsCount, handleGetUserPosts } = usePost()
   const { followStats } = usefollow()
 
   useEffect(() => {
-    if (!user) {
-      handlegetCurrentUser();
-    }
     handleGetUserPosts()
   }, []);
 
   const navigate = useNavigate();
-  if (loading) {
-    return <p>Loading sidebar...</p>;
-  }
+
   return (
     <aside className="right-sidebar">
 
       <div className="current-user card">
         <div className="user-info">
           <img
-            src={user.profileImage || "https://via.placeholder.com/150"}
+            src={user?.profileImage || "https://via.placeholder.com/150"}
             alt="Profile"
             className="profile-img"
           />
