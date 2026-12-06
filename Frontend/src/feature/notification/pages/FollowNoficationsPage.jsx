@@ -155,7 +155,9 @@ const FollowNotificationPage = () => {
     return (
         <div className="notification-page">
 
-            <PageHeader />
+            <div className="notification-page-header">
+                <PageHeader />
+            </div>
 
             <div className="notification-container">
 

@@ -15,8 +15,6 @@ const postSchema = new mongoose.Schema({
     }
 }, { timestamps: true })
 
-
-const PostModel = mongoose.model('Post', postSchema);
 postSchema.index({ user: 1, createdAt: -1 });
-
+const PostModel = mongoose.model('Post', postSchema);
 export default PostModel;

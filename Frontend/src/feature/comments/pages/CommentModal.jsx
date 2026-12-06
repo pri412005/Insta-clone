@@ -9,7 +9,6 @@ const CommentModal = ({
     onClose,
     onCommentAdded
 }) => {
-
     const {
         comments,
         handleGetComments,
@@ -20,22 +19,25 @@ const CommentModal = ({
     const { user: currentUser } = useAuth();
 
     const [text, setText] = useState("");
-
+    const [commentloading, setCommentLoading] = useState(true);
+    
     useEffect(() => {
+        const fetchComments = async () => {
+            setCommentLoading(true);
+            await handleGetComments(postId);
+            setCommentLoading(false);
+        };
 
-        handleGetComments(postId);
-
+        fetchComments();
     }, [postId]);
-    async function submitComment() {
 
+    async function submitComment() {
         if (!text.trim()) return;
         const comment = await handleAddComment(postId, text);
-
         if (comment) {
             onCommentAdded();
         }
         setText("");
-
     }
 
     return (
@@ -66,70 +68,64 @@ const CommentModal = ({
                 </div>
 
                 <div className="comments-container">
+                    {commentloading ? (
+                        <div className="comment-loading">
+                            <div className="comment-spinner"></div>
+                            <h3>Loading comments</h3>
+                            <p>Just a moment...</p>
+                        </div>
+                    ) : comments?.length > 0 ? (
+                        comments.map((comment) => (
 
-                    {
-                        comments?.length > 0 ? (
+                            <div
+                                key={comment._id}
+                                className="comment-item"
+                            >
 
-                            comments.map((comment) => (
-
-                                <div
-                                    key={comment._id}
-                                    className="comment-item"
-                                >
-
-                                    <img
-                                        className="comment-avatar"
-                                        src={
-                                            comment.user?.profileImage ||
-                                            "/default-avatar.png"
-                                        }
-                                        alt=""
-                                    />
-
-                                    <div className="comment-content">
-
-                                        <p>
-                                            <strong>
-                                                {comment.user?.username}
-                                            </strong>
-
-                                            {" "}
-                                            {comment.text}
-                                        </p>
-
-                                    </div>
-
-                                    {
-                                        comment.user?._id === currentUser?._id && (
-                                            <button
-                                                className="delete-comment-btn"
-                                                onClick={() =>
-                                                    handleDeleteComment(comment._id)
-                                                }
-                                            >
-                                                Delete
-                                            </button>
-                                        )
+                                <img
+                                    className="comment-avatar"
+                                    src={
+                                        comment.user?.profileImage ||
+                                        "/default-avatar.png"
                                     }
+                                    alt=""
+                                />
+
+                                <div className="comment-content">
+
+                                    <p>
+                                        <strong>
+                                            {comment.user?.username}
+                                        </strong>
+
+                                        {" "}
+                                        {comment.text}
+                                    </p>
 
                                 </div>
 
-                            ))
-
-                        ) : (
-
-                            <div className="empty-comments">
-
-                                <h3>No comments yet</h3>
-
-                                <p>
-                                    Be the first to comment.
-                                </p>
+                                {
+                                    comment.user?._id === currentUser?._id && (
+                                        <button
+                                            className="delete-comment-btn"
+                                            onClick={() =>
+                                                handleDeleteComment(comment._id)
+                                            }
+                                        >
+                                            Delete
+                                        </button>
+                                    )
+                                }
 
                             </div>
 
-                        )
-                    }
+                        ))
+                    ) : (
+                        <div className="empty-comments">
+                            <h3>No comments yet</h3>
+                            <p>Be the first to comment.</p>
+                        </div>
+                    )}
 
                 </div>
 

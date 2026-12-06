@@ -172,7 +172,7 @@ $navbar-height: 67.5px;
 
   .profile-btn {
     height: 42px;
-    padding: 0 12px;
+    padding: 0 12px 0 6px;
     display: flex;
     align-items: center;
     gap: 6px;
@@ -191,6 +191,27 @@ $navbar-height: 67.5px;
     svg:last-child {
       font-size: 14px;
       color: $muted;
+    }
+
+    &__avatar {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #a78bfa, #c4a1e8);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
     }
   }
 
@@ -238,6 +259,7 @@ $navbar-height: 67.5px;
     opacity: 0;
     transform: translateY(-6px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -245,27 +267,76 @@ $navbar-height: 67.5px;
 }
 
 // ---------- Responsive ----------
+// ---------- Responsive ----------
 @media (max-width: 768px) {
   .navbar {
     padding: 0 12px;
     gap: 12px;
 
+    .reg-brand__logo {
+      width: 34px;
+      height: 34px;
+      font-size: 18px;
+    }
+
     .reg-brand__name {
-      display: none;
+      font-size: 20px;
     }
 
     .nav-search {
+      min-width: 0;
       max-width: none;
+
+      &__input {
+        min-width: 0;
+        text-overflow: ellipsis;
+      }
     }
 
-    .nav-actions {
-      gap: 2px;
+    // icons ab bottom nav (Leftsidebar) mein hain, top pe sirf profile dropdown
+    .nav-actions .icon-btn {
+      display: none;
+    }
+
+    .profile-menu {
+      margin-left: 0;
     }
   }
 }
 
 @media (max-width: 480px) {
-  .navbar .nav-search {
-    display: none;
+  .navbar {
+    gap: 10px;
+
+    // sirf logo, naam hata do taaki search ko jagah mile
+    .reg-brand__name {
+      display: none;
+    }
+
+    // profile button: sirf gol avatar, chevron nahi
+        // profile button: sirf gol avatar, chevron nahi
+    .profile-btn {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      justify-content: center;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+
+      svg:last-child {
+        display: none;
+      }
+
+      .profile-btn__avatar {
+        width: 38px;
+        height: 38px;
+      }
+    }
+
+
+    .nav-search__input {
+      font-size: 14px;
+    }
   }
 }

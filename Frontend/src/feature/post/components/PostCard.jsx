@@ -17,6 +17,7 @@ import { useEffect } from "react";
 const PostCard = ({
   user,
   post,
+   deletePostLoading,
   handleToggleLike,
   handleDeletePost,
   handleToggleSave
@@ -200,12 +201,16 @@ const PostCard = ({
                 <button
                   type="button"
                   className="confirm-delete-btn"
-                  onClick={() => {
-                    handleDeletePost(post?._id);
-                    setShowDeleteModal(false);
+                  onClick={async () => {
+                    try {
+                      await handleDeletePost(post?._id);
+                      setShowDeleteModal(false);
+                    } catch (error) {
+                      console.error("Delete failed:", error);
+                    }
                   }}
                 >
-                  Delete
+                      {deletePostLoading ? "Deleting..." : "Delete"}
                 </button>
 
               </div>

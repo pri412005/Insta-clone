@@ -20,12 +20,14 @@ const Navbar = () => {
   const location = useLocation();
 
   const { unreadCount } = useNotification();
-  const { handleLogout, authLoading } = useAuth();
+  const { user, handleLogout, authLoading } = useAuth();
 
   const [showMenu, setShowMenu] = useState(false);
   const [searchText, setSearchText] = useState("");
 
   const unreadMessages = 0;
+  const username = user?.username || "";
+  const initials = username.slice(0, 2).toUpperCase() || "U";
 
   const isHome = location.pathname === "/" || location.pathname === "/home";
 
@@ -130,7 +132,13 @@ const Navbar = () => {
             aria-label="Account menu"
             onClick={() => setShowMenu((prev) => !prev)}
           >
-            <FiUser />
+            <span className="profile-btn__avatar">
+              {user?.profileImage ? (
+                <img src={user.profileImage} alt={username} />
+              ) : (
+                initials
+              )}
+            </span>
             <FiChevronDown />
           </button>
 

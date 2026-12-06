@@ -1,5 +1,3 @@
-import React from 'react'
-
 export const FormGroup = ({ label, placeholder, value, onChange,type }) => {
     return (
         <div className="form-group">

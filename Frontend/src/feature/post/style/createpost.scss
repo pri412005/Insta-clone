@@ -243,6 +243,7 @@ $font-head: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
       &::-webkit-scrollbar {
         width: 6px;
       }
+
       &::-webkit-scrollbar-thumb {
         background: $dashed;
         border-radius: 6px;
@@ -531,8 +532,7 @@ $font-head: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
     color: $light-muted;
   }
 
-  // ---------- Responsive ----------
-  // bahut kam height ya chhoti width: yahan fit karna possible nahi, normal scroll
+  
   @media (max-height: 560px) {
     @include natural-scroll;
   }
@@ -550,6 +550,63 @@ $font-head: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
 
     .cp-card {
       padding: 18px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .cp-header {
+      height: 56px;
+    }
+
+    .cp-brand__logo {
+      width: 34px;
+      height: 34px;
+      font-size: 16px;
+    }
+
+    .cp-brand__name {
+      font-size: 18px;
+    }
+
+    .cp-main {
+      padding: 18px 14px calc(16px + env(safe-area-inset-bottom));
+    }
+
+    .cp-title-row {
+      margin-bottom: 14px;
+    }
+
+    .cp-subtitle {
+      font-size: 14px;
+    }
+
+    .cp-card {
+      padding: 14px;
+      gap: 18px;
+      border-radius: 18px;
+    }
+
+    .cp-upload {
+      min-height: 240px;
+      border-radius: 14px;
+
+      &__empty h3 {
+        font-size: 17px;
+      }
+    }
+
+    .cp-preview-grid {
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 10px;
+    }
+
+    .cp-caption textarea {
+      height: 140px;
+    }
+
+    .cp-actions {
+      margin-top: 12px;
+      padding-top: 14px;
     }
   }
 

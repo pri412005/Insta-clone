@@ -5,7 +5,6 @@ import {
     FaLock,
     FaEye,
     FaEyeSlash,
-    FaInstagram,
 } from "react-icons/fa";
 import { FaWandMagicSparkles } from "react-icons/fa6";
 import { FcGoogle } from "react-icons/fc";

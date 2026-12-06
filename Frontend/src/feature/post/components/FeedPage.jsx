@@ -1,17 +1,26 @@
 import PostCard from "../components/PostCard";
 import { usePost } from "../hook/usePost";
 import '../style/feed.scss'
+import FeedSkeleton from "../../../Componenet/FeedSkeleton";
+import { useEffect } from "react";
 
 const FeedPage = () => {
 
-  const { feed, loading, handleToggleLike, handleDeletePost, handleToggleSave } = usePost();
+  const { feed, feedLoading, handleToggleLike, handleDeletePost, handleToggleSave, handleGetFeed } = usePost();
 
+  useEffect(() => {
+    handleGetFeed()
+  }, [])
 
-  if (loading) {
+  if (feedLoading) {
     return (
-      <div className="feed-loading">
-        <p>Loading posts...</p>
-      </div>
+      <main className="feed-page">
+        <div className="feed-container">
+          {[1, 2, 3].map((item) => (
+            <FeedSkeleton key={item} />
+          ))}
+        </div>
+      </main>
     );
   }
   return (

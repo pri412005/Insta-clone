@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&display=swap");
+
 .login-page {
   min-height: 100vh;
   display: grid;
@@ -49,27 +51,30 @@
   }
 }
 
+
 // BRAND LOGO
 
 .reg-brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   width: fit-content;
   text-decoration: none;
 
   &__logo {
-    width: 44px;
+      width: 44px;
     height: 44px;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
     border-radius: 12px;
-    background: linear-gradient(135deg,
-        #7c4ddf 0%,
-        #a456d6 50%,
-        #f2608f 100%);
+    background: linear-gradient(
+      135deg,
+      #7c4ddf 0%,
+      #a456d6 50%,
+      #f2608f 100%
+    );
     color: #fff;
     font-size: 24px;
     font-weight: 700;
@@ -80,6 +85,8 @@
     font-family: "Playfair Display", Georgia, serif;
     font-size: 26px;
     font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.2px;
     color: #1d0f4a;
   }
 
@@ -550,7 +557,7 @@
     font-size: 32px;
   }
 
-  .brand-logo__name {
+  .reg-brand__name {
     font-size: 21px;
   }
 }

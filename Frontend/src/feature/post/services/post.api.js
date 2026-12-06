@@ -3,7 +3,7 @@ import axios from "axios"
 const api = axios.create({
     baseURL: "http://localhost:3000/api/post",
     withCredentials: true
-})
+});
 export async function getFeed() {
     const response = await api.get('/feed')
     return response.data
@@ -34,7 +34,4 @@ export const toggleSavePostApi = async (postId) => {
     );
     return response.data;
 };
-export const getExploreFeedApi = async () => {
-    const response = await api.get("/explore");
-    return response.data;
-};
+

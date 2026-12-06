@@ -17,29 +17,88 @@ const imagekit = new Imagekit({
 })
 
 export const createPost = asyncHandler(async (req, res, next) => {
-  const imageUrls = [];
 
-  for (const file of req.files) {
-    const uploaded = await imagekit.files.upload({
-      file: await toFile(Buffer.from(file.buffer), "file"),
-      fileName: `post_${Date.now()}.jpg`,
-      folder: "user_image",
+    // 1. Sabhi images parallel upload karo
+    const results = await Promise.allSettled(
+        req.files.map(async (file, i) => {
+
+            const uploaded = await imagekit.files.upload({
+                file: await toFile(
+                    Buffer.from(file.buffer),
+                    `post_${Date.now()}_${i}.jpg`
+                ),
+                fileName: `post_${Date.now()}_${i}.jpg`,
+                folder: "user_image",
+            });
+
+            return uploaded;
+        })
+    );
+
+    // 2. Successful uploads alag karo
+    const uploaded = results
+        .filter(result => result.status === "fulfilled")
+        .map(result => result.value);
+
+    // 3. Failed uploads check karo
+    const failed = results.some(
+        result => result.status === "rejected"
+    );
+
+    // 4. Uploaded images delete karne ka function
+    const cleanup = async () => {
+
+        const cleanupResults = await Promise.allSettled(
+            uploaded.map(image =>
+                imagekit.files.deleteFile(image.fileId)
+            )
+        );
+
+        cleanupResults.forEach((result, index) => {
+            if (result.status === "rejected") {
+                console.error(
+                    "Image cleanup failed:",
+                    uploaded[index].fileId,
+                    result.reason
+                );
+            }
+        });
+    };
+
+    // 5. Agar koi image upload fail hui
+    if (failed) {
+        await cleanup();
+
+        return next(
+            new AppError("Image upload failed", 502)
+        );
+    }
+
+    // 6. MongoDB mein post create karo
+    let post;
+
+    try {
+        post = await postModel.create({
+            caption: req.body.caption,
+            images: uploaded.map(image => image.url),
+            user: req.user.id
+        });
+
+    } catch (error) {
+
+        // MongoDB failure par ImageKit images delete karo
+        await cleanup();
+
+        throw error;
+    }
+
+    // 7. Success response
+    res.status(201).json({
+        status: true,
+        message: "Post created successfully",
+        data: post
     });
 
-    imageUrls.push(uploaded.url);
-  }
-
-  const post = await postModel.create({
-    caption: req.body.caption,
-    images: imageUrls,
-    user: req.user.id
-  });
-
-  res.status(201).json({
-    status: true,
-    message: "Post created successfully",
-    data: post
-  });
 });
 export const deletePost = asyncHandler(async (req, res, next) => {
   const { postId } = req.params;

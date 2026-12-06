@@ -46,7 +46,7 @@ const Register = () => {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    console.log("clicked");
+
     if (password !== confirmPassword) {
       setErrors((prev) => ({
         ...prev,

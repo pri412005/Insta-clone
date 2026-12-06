@@ -3,8 +3,6 @@ import { body } from "express-validator";
 export const createPostValidator = [
     body("caption")
         .trim()
-        .notEmpty()
-        .withMessage("Caption is required")
         .bail()
         .isLength({ max: 2200 })
         .withMessage("Caption cannot exceed 2200 characters"),
@@ -20,7 +18,7 @@ export const createPostValidator = [
                 throw new Error("You can upload maximum 10 images");
             }
 
-            const allowedTypes = ["image/png", "image/jpeg", "image/webp"];
+            const allowedTypes = ["image/png", "image/jpeg", "image/webp","image/avif"];
 
             for (const file of req.files) {
                 if (!allowedTypes.includes(file.mimetype)) {

@@ -7,7 +7,7 @@ import { usefollow } from "../../follow/hook/usefollow";
 
 const Rightsidebar = () => {
   const { user } = useAuth();
-  const {postsCount, handleGetUserPosts } = usePost()
+ const { postsCount, userPostsLoading, handleGetUserPosts } = usePost();
   const { followStats } = usefollow()
 
   useEffect(() => {

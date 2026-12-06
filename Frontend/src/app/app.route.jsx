@@ -12,7 +12,6 @@ import Public from '../Componenet/Public'
 import UserProfilePage from '../feature/auth/pages/UserProfilePage'
 import FollowNotificationPage from '../feature/notification/pages/followNoficationsPage'
 import Saved from '../feature/post/components/Saved'
-import Explore from '../feature/post/components/Explore'
 import SearchBarPage from '../Componenet/SearchBarPage'
 import ResetPassword from '../feature/auth/pages/ResetPassword'
 import ForgotPassword from '../feature/auth/pages/ForgotPassword'
@@ -51,7 +50,6 @@ export const router = createBrowserRouter([
       { path: "/user/:id", element: <Protected><UserProfilePage /></Protected> },
       { path: "/notifications", element: <Protected><FollowNotificationPage /></Protected> },
       { path: "/saved", element: <Protected><Saved /></Protected> },
-      { path: "/explore", element: <Protected><Explore /></Protected> }
     ]
   }
 ])

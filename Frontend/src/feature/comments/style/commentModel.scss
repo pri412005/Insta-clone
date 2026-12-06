@@ -1,11 +1,11 @@
 // Colors & Variables (Premium Dark Palette)
 $bg-overlay: rgba(0, 0, 0, 0.75);
-$bg-modal: #0d0e12; 
+$bg-modal: #0d0e12;
 $bg-input: #161920;
 $border-color: #222630;
 
 // Text Colors (High Contrast & Readability)
-$text-primary: #f3f4f6;   // Clean bright text
+$text-primary: #f3f4f6; // Clean bright text
 $text-secondary: #9ca3af; // Accessible muted text
 $text-link: #3b82f6;
 
@@ -83,12 +83,54 @@ $danger-hover: #dc2626;
   flex-direction: column;
   gap: 16px;
 
+  .comment-loading {
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #fff;
+    text-align: center;
+
+    .comment-spinner {
+      width: 35px;
+      height: 35px;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      border-top-color: #e8809f;
+      border-right-color: #9b6bc9;
+      border-radius: 50%;
+      animation: commentSpin 0.8s linear infinite;
+      margin-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    p {
+      font-size: 13px;
+      color: #aaa;
+      margin: 0;
+    }
+  }
+
+  @keyframes commentSpin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
   &::-webkit-scrollbar {
     width: 6px;
   }
+
   &::-webkit-scrollbar-track {
     background: transparent;
   }
+
   &::-webkit-scrollbar-thumb {
     background: $border-color;
     border-radius: 3px;

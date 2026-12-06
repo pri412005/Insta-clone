@@ -1,0 +1,91 @@
+
+.feed-skeleton {
+  width: 100%;
+  max-width: 520px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+  padding-bottom: 14px;
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      #eeeeee 25%,
+      #f7f7f7 50%,
+      #eeeeee 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite linear;
+  }
+
+  .skeleton-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+
+  .skeleton-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .skeleton-user-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .skeleton-line {
+    height: 10px;
+    width: 35%;
+    border-radius: 6px;
+
+    &.small {
+      width: 22%;
+      height: 8px;
+    }
+
+    &.wide {
+      width: 75%;
+    }
+  }
+
+  .skeleton-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+  }
+
+  .skeleton-actions {
+    display: flex;
+    gap: 14px;
+    padding: 14px;
+
+    .skeleton-circle {
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+    }
+  }
+
+  .skeleton-caption {
+    padding: 0 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}

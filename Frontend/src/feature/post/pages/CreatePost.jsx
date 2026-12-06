@@ -16,7 +16,7 @@ const CreatePost = () => {
   const [dragActive, setDragActive] = useState(false);
   const fileInputRef = useRef(null);
 
-  const { loading, handleCreatePost } = usePost();
+  const { createPostLoading, handleCreatePost } = usePost();
   const { user } = useAuth();
   const navigate = useNavigate();
 
@@ -189,8 +189,6 @@ const CreatePost = () => {
                   <FiImage />
                   Select from computer
                 </button>
-
-                <small>PNG, JPG or WEBP · up to 10MB each</small>
               </div>
             ) : (
               <div className="cp-preview-grid">
@@ -259,7 +257,7 @@ const CreatePost = () => {
                 type="button"
                 className="cp-btn cp-btn--ghost"
                 onClick={() => navigate(-1)}
-                disabled={loading}
+                disabled={createPostLoading}
               >
                 Cancel
               </button>
@@ -267,10 +265,10 @@ const CreatePost = () => {
               <button
                 type="submit"
                 className={`cp-btn cp-btn--primary ${isReady ? "is-ready" : ""}`}
-                disabled={loading}
+                disabled={createPostLoading}
               >
-                {loading ? "Sharing..." : "Share Post"}
-                {!loading && <FiArrowUpRight />}
+               {createPostLoading ? "Sharing..." : "Share Post"}
+                {!createPostLoading && <FiArrowUpRight />}
               </button>
             </div>
           </div>

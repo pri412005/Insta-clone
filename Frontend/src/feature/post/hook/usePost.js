@@ -1,32 +1,45 @@
-import { createPost, getPostDetails, getFeed, getUserPosts, deletePostApi, toggleLikePost, toggleSavePostApi, getExploreFeedApi } from "../services/post.api"
-import { useContext, useEffect } from "react"
+import { createPost, getPostDetails, getFeed, getUserPosts, deletePostApi, toggleLikePost, toggleSavePostApi } from "../services/post.api"
+import { useContext } from "react"
 import { PostContext } from "../context/post.context"
 import { useState } from "react"
 import toast from "react-hot-toast";
 
 export const usePost = () => {
 
-    const { loading, setLoading, post, setPost, feed, setFeed, exploreFeed, setExploreFeed } = useContext(PostContext)
+    const {
+        feedLoading,
+        setFeedLoading,
+        userPostsLoading,
+        setUserPostsLoading,
+        post,
+        setPost,
+        feed,
+        setFeed,
+        exploreFeed,
+        setExploreFeed,
+        setCreatePostLoading,
+        deletePostLoading,
+        setDeletePostLoading,
+    } = useContext(PostContext);
 
     const [postsCount, setPostsCount] = useState(0);
 
     const handleGetFeed = async () => {
         try {
-            setLoading(true)
-            const data = await getFeed()
-            setFeed([...(data.data || [])].reverse())
-
+            setFeedLoading(true);
+            const data = await getFeed();
+            setFeed([...(data.data || [])].reverse());
         } catch (error) {
-            console.error(error)
+            console.error(error);
         } finally {
-            setLoading(false)
+            setFeedLoading(false);
         }
-    }
+    };
     const handleCreatePost = async (formData) => {
         try {
-            setLoading(true)
+            setCreatePostLoading(true);
 
-            const data = await createPost(formData)
+            const data = await createPost(formData);
 
             setFeed((prev) => [
                 {
@@ -35,20 +48,20 @@ export const usePost = () => {
                     likesCount: 0
                 },
                 ...(prev || [])
-            ])
+            ]);
 
-            return data
+            return data;
 
         } catch (error) {
-            console.error(error)
-            throw error
+            console.error(error);
+            throw error;
         } finally {
-            setLoading(false)
+            setCreatePostLoading(false);
         }
-    }
+    };
     const handleDeletePost = async (postId) => {
         try {
-            setLoading(true);
+            setDeletePostLoading(true);
 
             const data = await deletePostApi(postId);
 
@@ -61,23 +74,21 @@ export const usePost = () => {
         } catch (error) {
             console.error(error);
             throw error;
+
         } finally {
-            setLoading(false);
+            setDeletePostLoading(false);
         }
     };
     const handleGetUserPosts = async () => {
         try {
-            setLoading(true);
-
+            setUserPostsLoading(true);
             const data = await getUserPosts();
-
             setPost(data.posts || []);
             setPostsCount(data.postsCount || 0);
-
         } catch (error) {
             console.error(error);
         } finally {
-            setLoading(false);
+            setUserPostsLoading(false);
         }
     };
     const handleToggleLike = async (postId, isLiked) => {
@@ -103,14 +114,11 @@ export const usePost = () => {
     };
     const handleGetPostDetails = async (postid) => {
         try {
-            setLoading(true);
             const data = await getPostDetails(postid);
             return data;
         } catch (error) {
             console.error("Post Details Error:", error);
             throw error;
-        } finally {
-            setLoading(false);
         }
     };
     const handleToggleSave = async (postId) => {
@@ -139,37 +147,23 @@ export const usePost = () => {
             console.log(err);
         }
     };
-    const handleGetExploreFeed = async () => {
-        try {
-            setLoading(true);
-            const data = await getExploreFeedApi();
-            setExploreFeed(data.data || []);
-        } catch (error) {
-            console.error(error);
-        } finally {
-            setLoading(false);
-        }
-    };
 
-
-    useEffect(() => {
-        handleGetFeed()
-    }, [])
 
     return {
-        loading,
+        feedLoading,
+        userPostsLoading,
         feed,
         setFeed,
         post,
         postsCount,
         exploreFeed,
+        deletePostLoading,
         handleGetFeed,
         handleCreatePost,
         handleGetUserPosts,
         handleToggleLike,
         handleGetPostDetails,
         handleDeletePost,
-        handleToggleSave,
-        handleGetExploreFeed
+        handleToggleSave
     }
 }
