@@ -58,6 +58,8 @@ export const AuthProvider = ({ children }) => {
                 profilePosts,
                 setProfilePosts,
 
+                handlegetCurrentUser
+
             }}
         >
 

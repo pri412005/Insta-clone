@@ -134,16 +134,29 @@ $navbar-height: 67.5px;
   }
 
   // red dot for unread notifications
-  .notification-dot {
+.notification-count {
     position: absolute;
-    top: 8px;
-    right: 9px;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
+    top: 3px;
+    right: 2px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     background: $accent;
+    color: #fff;
+
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+
+    border-radius: 20px;
     border: 2px solid $bg;
-  }
+    box-sizing: content-box;
+}
 
   // count badge for unread messages
   .notification-badge {

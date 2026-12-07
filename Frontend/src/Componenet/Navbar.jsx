@@ -108,7 +108,11 @@ const Navbar = () => {
           onClick={() => navigate("/notifications")}
         >
           <FiBell />
-          {unreadCount > 0 && <span className="notification-dot" />}
+          {unreadCount > 0 && (
+            <span className="notification-count">
+              {unreadCount > 99 ? "99+" : unreadCount}
+            </span>
+          )}
         </button>
 
         <button

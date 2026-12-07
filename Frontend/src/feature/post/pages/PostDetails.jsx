@@ -73,7 +73,7 @@ const PostDetails = () => {
                     setShowModal(true);
                   }}
                 >
-                  Delete Post
+                  Delete Post 
                 </button>
               </div>
             )}
@@ -92,14 +92,7 @@ const PostDetails = () => {
           ))}
         </div>
 
-        <div className="dots">
-          {post.images.map((_, i) => (
-            <span
-              key={i}
-              className={i === currentIndex ? "dot active" : "dot"}
-            ></span>
-          ))}
-        </div>
+    
       </div>
 
       <div className="content">

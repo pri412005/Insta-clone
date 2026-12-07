@@ -14,6 +14,8 @@ export const useNotification = () => {
         try {
 
             const data = await getNotificationsApi();
+            console.log(data);
+            
 
             setNotifications(data.data);
 
@@ -55,7 +57,7 @@ export const useNotification = () => {
     }
     useEffect(() => {
 
-        socket.on("notification", (data) => {
+        socket.on("newNotification", (data) => {
 
             setNotifications(prev => [data, ...prev]);
             setUnreadCount(prev => prev + 1);

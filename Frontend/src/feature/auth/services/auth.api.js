@@ -21,7 +21,6 @@ export async function verifyUser({ email, otp }) {
         email, otp
     })
     return res.data
-
 }
 export async function login({ email, password }) {
     const res = await api.post("/auth/login", {

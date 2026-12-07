@@ -9,8 +9,8 @@ import { usefollow } from "../../follow/hook/usefollow";
 
 const Profile = () => {
   const { user, loading, handleUpdateProfile, setUser } = useAuth();
-  const { post,postsCount, handleGetUserPosts } = usePost()
-  const {followStats}= usefollow()
+  const { post, postsCount, handleGetUserPosts } = usePost()
+  const { followStats } = usefollow()
   const [isEditing, setIsEditing] = useState(false);
   const navigate = useNavigate();
 
@@ -23,7 +23,9 @@ const Profile = () => {
 
   return (
     <div className="profile-page">
-      <PageHeader />
+      <div className="profile-page-header">
+        <PageHeader />
+      </div>
 
       {isEditing ? (
         <ProfileEdit
@@ -37,11 +39,12 @@ const Profile = () => {
           <div className="profile-view">
             <div className="profile-pic-section">
               <img
-                src={user.profileImage || "https://via.placeholder.com/150"}
+                src={user.profileImage || "https://ik.imagekit.io/ugywijw7c/download.png?updatedAt=1771150770486"}
                 alt="Profile"
                 className="profile-img"
               />
             </div>
+
 
             <div className="profile-info">
               <h2>{user.username}</h2>

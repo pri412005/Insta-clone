@@ -23,11 +23,6 @@ $secondary: #ff758f;
     height: 120px;
     border-radius: 50%;
     object-fit: cover;
-
-    /*  glow effect */
-    border: 3px solid transparent;
-    background: linear-gradient(white, white) padding-box,
-                linear-gradient(135deg, $primary, $secondary) border-box;
   }
 }
 
@@ -155,6 +150,12 @@ $secondary: #ff758f;
 
 /*  RESPONSIVE */
 @media (max-width: 600px) {
+  .profile-page{
+    .profile-page-header {
+    display: none;
+  }
+  }
+
   .profile-view {
     flex-direction: column;
     align-items: center;
