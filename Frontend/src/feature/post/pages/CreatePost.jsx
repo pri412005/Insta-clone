@@ -241,7 +241,6 @@ const CreatePost = () => {
                 value={caption}
                 maxLength={MAX_CAPTION}
                 onChange={(e) => {
-                  console.log("Caption:", e.target.value);
                   setCaption(e.target.value);
                 }}
                 placeholder="Write something about this moment..."

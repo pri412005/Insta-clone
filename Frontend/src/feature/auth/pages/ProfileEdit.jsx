@@ -54,11 +54,8 @@ const ProfileEdit = ({ user, setIsEditing, handleUpdateProfile, setUser }) => {
 
   return (
     <div className="profile-edit">
+      <img src="/images/profileEditpage.avif" alt="profile-background-img" className="cover"/>
      
-      <div
-        className="cover"
-        style={{ backgroundImage: `url(${user.coverImage || COVER_IMAGE})` }}
-      />
 
       {/* Avatar + Change photo */}
       <div className="avatar-row">

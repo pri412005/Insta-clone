@@ -22,7 +22,6 @@ const PostDetails = () => {
   useEffect(() => {
     const fetchPost = async () => {
       const res = await handleGetPostDetails(postid);
-      console.log(res);
       setPost(res.data);
     };
     fetchPost();

@@ -56,7 +56,7 @@ export const sendOTP = async (email, username, password = null) => {
             upperCaseAlphabets: false,
             specialChars: false
         });
-
+        console.log(otp);
         const hashedOTP = await bcrypt.hash(otp, 10);
 
         await redis.set(

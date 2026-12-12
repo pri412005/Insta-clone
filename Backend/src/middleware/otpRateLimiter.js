@@ -13,7 +13,7 @@ export async function otpRateLimiter(req, res, next) {
             local count = redis.call("INCR", KEYS[1])
     
             if count == 1 then
-                redis.call("EXPIRE", KEYS[1], 3600)
+                redis.call("EXPIRE", KEYS[1], 300)
             end
     
             return count
