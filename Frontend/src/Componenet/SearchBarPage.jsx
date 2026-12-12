@@ -1,10 +1,10 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { FiSearch } from "react-icons/fi";
+import { FiSearch, FiX, FiChevronRight } from "react-icons/fi";
 import FormGroup from "./FormGroup";
 import { getAllUsersApi } from "../feature/auth/services/auth.api";
-import PageHeader from "../Componenet/Pageheader";
 import "../feature/auth/style/searchBarPage.scss";
+import Navbar from "./Navbar";
 
 
 const DEFAULT_AVATAR =
@@ -80,56 +80,77 @@ const SearchBarPage = () => {
     };
 
     return (
-        <div className="search-page">
-            <PageHeader />
+        <div className="sp-search-page">
+            <Navbar/>
 
-            <div className="search-header">
-                <h2>Search</h2>
+            <div className="sp-search-wrap">
+                <div className="sp-search-header">
+                    <h2>Explore & Search</h2>
+                    <p>Find creators, friends, and profiles across SnapSphere</p>
 
-                <div className="search-box">
-                    {loading ? (
-                        <div className="search-spinner"></div>
-                    ) : (
-                        <FiSearch className="search-icon" />
-                    )}
+                    <div className="sp-search-box">
+                        {loading ? (
+                            <div className="sp-search-spinner"></div>
+                        ) : (
+                            <FiSearch className="sp-search-icon" />
+                        )}
 
-                    <FormGroup
-                        label=""
-                        type="text"
-                        placeholder="Search username..."
-                        value={search}
-                        onChange={handleSearchChange}
-                    />
-                </div>
-            </div>
+                        <FormGroup
+                            label=""
+                            type="text"
+                            placeholder="Search username..."
+                            value={search}
+                            onChange={handleSearchChange}
+                        />
 
-            {!loading && search.trim() && users.length === 0 && (
-                <p className="empty-text">No results found.</p>
-            )}
-
-            <div
-                className="search-results"
-                style={{ opacity: loading ? 0.7 : 1, transition: "opacity 0.15s ease" }}
-            >
-                {users.map((user) => (
-                    <div
-                        key={user._id}
-                        className="search-user-card"
-                        onClick={() => navigate(`/user/${user._id}`)}
-                    >
-                        <div className="avatar">
-                            <img
-                                src={user.profileImage || DEFAULT_AVATAR}
-                                alt={user.username}
-                            />
-                        </div>
-
-                        <div className="user-info">
-                            <h4>{user.username}</h4>
-                            <p>@{user.username}</p>
-                        </div>
+                        {search && (
+                            <button
+                                type="button"
+                                className="sp-clear-btn"
+                                onClick={() => handleSearchChange({ target: { value: "" } })}
+                            >
+                                <FiX />
+                            </button>
+                        )}
                     </div>
-                ))}
+                </div>
+
+                {!loading && search.trim() && users.length > 0 && (
+                    <div className="sp-results-label">People ({users.length})</div>
+                )}
+
+                {!loading && search.trim() && users.length === 0 && (
+                    <p className="sp-empty-text">No results found.</p>
+                )}
+
+                <div
+                    className="sp-search-results"
+                    style={{ opacity: loading ? 0.7 : 1, transition: "opacity 0.15s ease" }}
+                >
+                    {users.map((user) => (
+                        <div
+                            key={user._id}
+                            className="sp-user-card"
+                            onClick={() => navigate(`/user/${user._id}`)}
+                        >
+                            <div className="sp-user-left">
+                                <div className="sp-avatar">
+                                    <img
+                                        src={user.profileImage || DEFAULT_AVATAR}
+                                        alt={user.username}
+                                    />
+                                </div>
+
+                                <div className="sp-user-info">
+                                    <h4>{user.username}</h4>
+                                    <p>@{user.username}</p>
+                                </div>
+                            </div>
+
+                            <FiChevronRight className="sp-arrow" />
+                        </div>
+                    ))}
+                </div>
             </div>
         </div>
     );
