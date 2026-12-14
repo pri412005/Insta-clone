@@ -1,4 +1,3 @@
-
 .feed-skeleton {
   width: 100%;
   max-width: 520px;
@@ -9,12 +8,10 @@
   padding-bottom: 14px;
 
   .shimmer {
-    background: linear-gradient(
-      90deg,
-      #eeeeee 25%,
-      #f7f7f7 50%,
-      #eeeeee 75%
-    );
+    background: linear-gradient(90deg,
+        #eeeeee 25%,
+        #f7f7f7 50%,
+        #eeeeee 75%);
     background-size: 200% 100%;
     animation: shimmer 1.5s infinite linear;
   }
@@ -57,13 +54,13 @@
 
   .skeleton-image {
     width: 100%;
-    aspect-ratio: 1 / 1;
+    height: 420px;
   }
 
   .skeleton-actions {
     display: flex;
     gap: 14px;
-    padding: 14px;
+    padding: 10px 14px;
 
     .skeleton-circle {
       width: 23px;
@@ -73,7 +70,7 @@
   }
 
   .skeleton-caption {
-    padding: 0 14px;
+    padding: 0 14px 14px;
     display: flex;
     flex-direction: column;
     gap: 9px;

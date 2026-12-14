@@ -11,29 +11,26 @@ export const PostContextProvider = ({ children }) => {
     const [feed, setFeed] = useState([]);
     const [exploreFeed, setExploreFeed] = useState([]);
     const [deletePostLoading, setDeletePostLoading] = useState(false);
+    const [feedError, setFeedError] = useState(false);
 
     return (
         <PostContext.Provider value={{
             feedLoading,
             setFeedLoading,
-
             createPostLoading,
             setCreatePostLoading,
-
             userPostsLoading,
             setUserPostsLoading,
-
             deletePostLoading,
             setDeletePostLoading,
-
             post,
             setPost,
-
             feed,
             setFeed,
-
             exploreFeed,
-            setExploreFeed
+            setExploreFeed,
+            feedError,
+            setFeedError
         }}>
             {children}
         </PostContext.Provider>

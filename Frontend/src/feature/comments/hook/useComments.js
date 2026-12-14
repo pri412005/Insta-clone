@@ -5,7 +5,7 @@ import {
     addCommentApi,
     getCommentsApi,
     deleteCommentApi,
- getCommentCountApi
+    getCommentCountApi
 } from "../service/CommentsApi.js";
 
 export const useComment = () => {
@@ -48,21 +48,19 @@ export const useComment = () => {
 
     }
     async function handleDeleteComment(commentId) {
-
         try {
-
             await deleteCommentApi(commentId);
 
             setComments(prev =>
                 prev.filter(comment => comment._id !== commentId)
             );
 
+            return true;
+
         } catch (err) {
-
             console.log(err);
-
+            return false;
         }
-
     }
     async function handleGetCommentCount(postId) {
         try {

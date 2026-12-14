@@ -5,7 +5,7 @@ const Loader = () => {
     return (
         <div className="app-loader">
             <div className="loader-spinner"></div>
-            <h2>Loading SnapSphere...</h2>
+            <h2>Loading...</h2>
             <p>Please wait a moment</p>
         </div>
     );

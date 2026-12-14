@@ -171,3 +171,84 @@
     margin-top: 8px;
   }
 }
+// rightsidebar.scss ke END me paste kar do.
+// Purane .suggested-header, .see-all, .empty-text ki ab zaroorat nahi, hata sakti ho.
+
+.right-sidebar {
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+
+    .sidebar-title {
+      margin: 0;
+    }
+  }
+
+  .progress-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #ff4d6d;
+  }
+
+  // Profile completion
+  .progress-bar {
+    height: 6px;
+    border-radius: 999px;
+    background: #f0e9f7;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #ff4d6d, #ff7a90);
+    transition: width 0.4s ease;
+  }
+
+  .checklist {
+    list-style: none;
+    margin: 0 0 14px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #444;
+
+      &.done {
+        color: #9a9a9a;
+        text-decoration: line-through;
+      }
+    }
+
+    .check-dot {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid #d6c9e6;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      color: #fff;
+    }
+
+    .done .check-dot {
+      background: #ff4d6d;
+      border-color: #ff4d6d;
+    }
+  }
+
+  .button.small {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}

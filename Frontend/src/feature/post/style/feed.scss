@@ -21,11 +21,41 @@
     align-items: center;
     margin-top: 40px;
 }
-
 .empty-feed {
-    text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: 60px auto;
+  padding: 40px 20px;
+
+  &__icon {
+    width: 75px;
+    height: 75px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #f3e8ff;
+    margin-bottom: 18px;
+
+    span {
+      font-size: 32px;
+    }
+  }
+
+  h3 {
+    font-size: 20px;
+    color: #1f2937;
+    margin-bottom: 8px;
+  }
+
+  p {
+    font-size: 14px;
     color: #6b7280;
-    margin-top: 40px;
+    max-width: 280px;
+    line-height: 1.6;
+  }
 }
 
 // tablet

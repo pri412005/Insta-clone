@@ -16,10 +16,11 @@ export const usePost = () => {
         feed,
         setFeed,
         exploreFeed,
-        setExploreFeed,
         setCreatePostLoading,
         deletePostLoading,
         setDeletePostLoading,
+        feedError,
+        setFeedError
     } = useContext(PostContext);
 
     const [postsCount, setPostsCount] = useState(0);
@@ -27,10 +28,14 @@ export const usePost = () => {
     const handleGetFeed = async () => {
         try {
             setFeedLoading(true);
+            setFeedError(false);
+
             const data = await getFeed();
-            setFeed([...(data.data || [])].reverse());
+            setFeed(data.data || []);
+
         } catch (error) {
-            console.error(error);
+            console.error("Feed Error:", error);
+            setFeedError(true);
         } finally {
             setFeedLoading(false);
         }
@@ -164,6 +169,7 @@ export const usePost = () => {
         handleToggleLike,
         handleGetPostDetails,
         handleDeletePost,
-        handleToggleSave
+        handleToggleSave,
+        feedError
     }
 }

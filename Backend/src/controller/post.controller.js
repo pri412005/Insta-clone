@@ -231,11 +231,11 @@ export const toggleLikePost = asyncHandler(async (req, res, next) => {
 });
 export const getFeed = asyncHandler(async (req, res) => {
   const userId = req.user.id;
-
   const currentUser = await authModel.findById(userId);
 
   const allPosts = await postModel
     .find({})
+     .sort({ createdAt: -1 })
     .populate("user")
     .lean();
 

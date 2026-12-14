@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import toast from "react-hot-toast";
 import "../style/ProfileEdit.scss";
 
-const DEFAULT_AVATAR = "https://via.placeholder.com/150";
+const DEFAULT_AVATAR = "https://ik.imagekit.io/ugywijw7c/download.png?updatedAt=1771150770486";
 
 const USERNAME_MIN = 3;
 const USERNAME_MAX = 30;
@@ -14,6 +14,7 @@ const ProfileEdit = ({ user, setIsEditing, handleUpdateProfile, setUser }) => {
     bio: user?.bio || "",
     profilePicFile: null,
   });
+
 
   const [preview, setPreview] = useState(user?.profileImage || "");
 

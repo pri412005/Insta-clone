@@ -10,7 +10,6 @@ import PostDetails from '../feature/post/pages/PostDetails'
 import Protected from '../Componenet/Protected'
 import Public from '../Componenet/Public'
 import UserProfilePage from '../feature/auth/pages/UserProfilePage'
-import FollowNotificationPage from '../feature/notification/pages/followNoficationsPage'
 import Saved from '../feature/post/components/Saved'
 import SearchBarPage from '../Componenet/SearchBarPage'
 import ResetPassword from '../feature/auth/pages/ResetPassword'
@@ -18,6 +17,7 @@ import ForgotPassword from '../feature/auth/pages/ForgotPassword'
 import ForgotVerifyOTP from '../feature/auth/pages/ForgotVerifyOTP'
 import ToastCleanup from '../Componenet/ToastCleanup'
 import { Outlet } from 'react-router-dom'
+import FollowNotificationPage from '../feature/notification/pages/FollowNoficationsPage'
 
 
 

@@ -6,7 +6,7 @@ import { useEffect } from "react";
 
 const FeedPage = () => {
 
-  const { feed, feedLoading, handleToggleLike, handleDeletePost, handleToggleSave, handleGetFeed } = usePost();
+  const { feed, feedLoading, handleToggleLike, handleDeletePost, handleToggleSave, handleGetFeed, feedError } = usePost();
 
   useEffect(() => {
     handleGetFeed()
@@ -23,13 +23,38 @@ const FeedPage = () => {
       </main>
     );
   }
+  if (feedError) {
+    return (
+      <main className="feed-page">
+        <div className="feed-container">
+          <p className="empty-feed">
+            Unable to load posts. Please try again.
+          </p>
+
+          <button onClick={handleGetFeed}>
+            Try Again
+          </button>
+        </div>
+      </main>
+    );
+  }
   return (
     <>
       <main className="feed-page">
         <div className="feed-container">
 
           {feed?.length === 0 ? (
-            <p className="empty-feed">No posts yet</p>
+            <div className="empty-feed">
+              <div className="empty-feed__icon">
+                <span>📷</span>
+              </div>
+
+              <h3>No posts yet</h3>
+
+              <p>
+                When posts are shared, they'll appear here.
+              </p>
+            </div>
           ) : (
             feed.map((post, index) => {
 

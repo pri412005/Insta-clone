@@ -7,20 +7,24 @@ import { useAuth } from "../../auth/hook/useAuth";
 const CommentModal = ({
     postId,
     onClose,
-    onCommentAdded
+    onCommentAdded,
+    onCommentDeleted
 }) => {
     const {
         comments,
         handleGetComments,
         handleAddComment,
-        handleDeleteComment
+        handleDeleteComment,
+
     } = useComment();
 
     const { user: currentUser } = useAuth();
 
     const [text, setText] = useState("");
     const [commentloading, setCommentLoading] = useState(true);
+
     
+
     useEffect(() => {
         const fetchComments = async () => {
             setCommentLoading(true);
@@ -108,9 +112,12 @@ const CommentModal = ({
                                     comment.user?._id === currentUser?._id && (
                                         <button
                                             className="delete-comment-btn"
-                                            onClick={() =>
-                                                handleDeleteComment(comment._id)
-                                            }
+                                            onClick={async () => {
+                                                const success = await handleDeleteComment(comment._id);
+                                                if (success) {
+                                                    onCommentDeleted?.();
+                                                }
+                                            }}
                                         >
                                             Delete
                                         </button>

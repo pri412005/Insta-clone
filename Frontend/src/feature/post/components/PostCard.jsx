@@ -17,7 +17,7 @@ import { useEffect } from "react";
 const PostCard = ({
   user,
   post,
-   deletePostLoading,
+  deletePostLoading,
   handleToggleLike,
   handleDeletePost,
   handleToggleSave
@@ -210,7 +210,7 @@ const PostCard = ({
                     }
                   }}
                 >
-                      {deletePostLoading ? "Deleting..." : "Delete"}
+                  {deletePostLoading ? "Deleting..." : "Delete"}
                 </button>
 
               </div>
@@ -231,6 +231,7 @@ const PostCard = ({
             onCommentAdded={() =>
               setCommentCount(prev => prev + 1)
             }
+            onCommentDeleted={() => setCommentCount(prev => Math.max(0, prev - 1))}
           />
         )
       }

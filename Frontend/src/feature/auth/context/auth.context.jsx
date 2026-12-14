@@ -21,6 +21,7 @@ export const AuthProvider = ({ children }) => {
     const handlegetCurrentUser = async () => {
         try {
             const data = await getCurrentUser()
+            await new Promise(resolve => setTimeout(resolve, 3000))
             setUser(data.user)
 
         } catch (error) {
