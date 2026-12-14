@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { FiSearch, FiX, FiChevronRight } from "react-icons/fi";
+import { FiSearch, FiX, FiChevronRight, FiUsers } from "react-icons/fi";
 import FormGroup from "./FormGroup";
 import { getAllUsersApi } from "../feature/auth/services/auth.api";
 import "../feature/auth/style/searchBarPage.scss";
@@ -81,7 +81,7 @@ const SearchBarPage = () => {
 
     return (
         <div className="sp-search-page">
-            <Navbar/>
+            <Navbar />
 
             <div className="sp-search-wrap">
                 <div className="sp-search-header">
@@ -98,7 +98,7 @@ const SearchBarPage = () => {
                         <FormGroup
                             label=""
                             type="text"
-                            placeholder="Search username..."
+                            placeholder="Search by name or username"
                             value={search}
                             onChange={handleSearchChange}
                         />
@@ -115,6 +115,16 @@ const SearchBarPage = () => {
                     </div>
                 </div>
 
+                {!search.trim() && (
+                    <div className="sp-default-state">
+                        <div className="sp-default-icon">
+                            <FiUsers />
+                        </div>
+                        <h3>Search for people</h3>
+                        <p>Start typing a name or username to see matches.</p>
+                    </div>
+                )}
+
                 {!loading && search.trim() && users.length > 0 && (
                     <div className="sp-results-label">People ({users.length})</div>
                 )}
@@ -123,34 +133,36 @@ const SearchBarPage = () => {
                     <p className="sp-empty-text">No results found.</p>
                 )}
 
-                <div
-                    className="sp-search-results"
-                    style={{ opacity: loading ? 0.7 : 1, transition: "opacity 0.15s ease" }}
-                >
-                    {users.map((user) => (
-                        <div
-                            key={user._id}
-                            className="sp-user-card"
-                            onClick={() => navigate(`/user/${user._id}`)}
-                        >
-                            <div className="sp-user-left">
-                                <div className="sp-avatar">
-                                    <img
-                                        src={user.profileImage || DEFAULT_AVATAR}
-                                        alt={user.username}
-                                    />
+                {search.trim() && (
+                    <div
+                        className="sp-search-results"
+                        style={{ opacity: loading ? 0.7 : 1, transition: "opacity 0.15s ease" }}
+                    >
+                        {users.map((user) => (
+                            <div
+                                key={user._id}
+                                className="sp-user-card"
+                                onClick={() => navigate(`/user/${user._id}`)}
+                            >
+                                <div className="sp-user-left">
+                                    <div className="sp-avatar">
+                                        <img
+                                            src={user.profileImage || DEFAULT_AVATAR}
+                                            alt={user.username}
+                                        />
+                                    </div>
+
+                                    <div className="sp-user-info">
+                                        <h4>{user.username}</h4>
+                                        <p>@{user.username}</p>
+                                    </div>
                                 </div>
 
-                                <div className="sp-user-info">
-                                    <h4>{user.username}</h4>
-                                    <p>@{user.username}</p>
-                                </div>
+                                <FiChevronRight className="sp-arrow" />
                             </div>
-
-                            <FiChevronRight className="sp-arrow" />
-                        </div>
-                    ))}
-                </div>
+                        ))}
+                    </div>
+                )}
             </div>
         </div>
     );

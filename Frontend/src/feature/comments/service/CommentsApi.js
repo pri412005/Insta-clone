@@ -1,6 +1,6 @@
 import axios from 'axios'
 const commentapi = axios.create({
-    baseURL: "http://localhost:3000/api",
+    baseURL: "http://192.168.1.110:3000/api",
     withCredentials: true
 })
 export const addCommentApi = async (postId, text) => {

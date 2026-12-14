@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
 import { useAuth } from "../hook/useAuth";
 import "../style/userProfilePage.scss";
-import PageHeader from "../../../Componenet/Pageheader"
+import BackButton from "../../../Componenet/Pageheader";
 import { usefollow } from "../../follow/hook/usefollow";
+import { useParams, Link } from "react-router-dom";
+import { FiCheckCircle, FiCopy, FiGrid, FiUserPlus, FiUserCheck } from "react-icons/fi";
 
 const UserProfilePage = () => {
-
     const { id } = useParams();
 
     const {
+        user,
         handleGetUserById,
         profileUser,
         loading,
@@ -40,139 +41,95 @@ const UserProfilePage = () => {
 
     return (
         <div className="up-wrapper">
-            <PageHeader />
-            {
-                loading && (
-                    <div className="up-loader">
-                        Loading...
+            <header className="up-topbar">
+                <div className="up-topbar-left">
+                    <div className="userprofile-page-header">
+                        <BackButton />
                     </div>
-                )
-            }
 
-            {
-                !loading && !profileUser && (
-                    <p className="up-loading-text">
-                        User not found
-                    </p>
-                )
-            }
+                    <div className="reg-brand" onClick={() => navigate("/")}>
+                        <span className="reg-brand__logo">S</span>
+                        <span className="reg-brand__name">SnapSphere</span>
+                    </div>
+                </div>
 
-            {
-                profileUser && (
+                <Link to="/profile" className="up-me-ring">
+                    <img
+                        src={user?.profileImage || "/default-avatar.png"}
+                        alt={user?.username || "me"}
+                    />
+                </Link>
+            </header>
+            {loading && <div className="up-loader">Loading...</div>}
+            {!loading && !profileUser && <p className="up-loading-text">User not found</p>}
 
-                    <div className="up-container">
-
-                        <div className="up-header">
-
+            {profileUser && (
+                <div className="up-container">
+                    <div className="up-header">
+                        <div className="up-avatar-ring">
                             <img
                                 src={profileUser.profileImage}
                                 alt={profileUser.username}
                                 className="up-avatar"
                             />
-
-                            <div className="up-details">
-
-                                <h2>{profileUser.username}
-
-                                    <button
-                                        className="follow-btn"
-                                        onClick={handleFollowClick}
-                                    >
-                                        {isFollowing ? "Unfollow" : "Follow"}
-                                    </button>
-                                </h2>
-
-                                <p>{profileUser.email}</p>
-
-                                <div className="up-stats">
-
-                                    <div>
-                                        <span>{profileUser.postsCount}</span>
-                                        <p>Posts</p>
-                                    </div>
-
-                                    <div>
-                                        <span>{profileUser.followersCount}</span>
-                                        <p>Followers</p>
-                                    </div>
-
-                                    <div>
-                                        <span>{profileUser.followingCount}</span>
-                                        <p>Following</p>
-                                    </div>
-
-                                </div>
-
-                            </div>
-
                         </div>
 
-                        <div className="up-bio-box">
+                        <div className="up-details">
+                            <h1 className="up-name">
+                                {profileUser.fullName || profileUser.username}
+                                <FiCheckCircle size={18} className="up-verified" />
+                            </h1>
 
-                            <h3>Bio</h3>
+                            <p className="up-handle">
+                                @{profileUser.username}
+                                {profileUser.location && <> · {profileUser.location}</>}
+                            </p>
 
-                            <p>
+                            <p className="up-bio">
                                 {profileUser.bio || "No bio added yet"}
                             </p>
 
+                            {profileUser.website && (
+                                <a className="up-link" href={profileUser.website} target="_blank" rel="noreferrer">
+                                    {profileUser.website}
+                                </a>
+                            )}
+
+                            <div className="up-stats">
+                                <div><strong>{profileUser.postsCount}</strong> <span>Posts</span></div>
+                                <div><strong>{profileUser.followersCount}</strong> <span>Followers</span></div>
+                                <div><strong>{profileUser.followingCount}</strong> <span>Following</span></div>
+                            </div>
                         </div>
 
-                        <div className="up-post-grid">
-
-                            {
-                                profilePosts?.map((post) => (
-
-                                    <div
-                                        className="up-post-card"
-                                        key={post._id}
-                                    >
-
-                                        <div className="up-scroll-container">
-
-                                            {
-                                                post.images?.map((img, index) => (
-
-                                                    <div
-                                                        className="up-image-wrapper"
-                                                        key={index}
-                                                    >
-
-                                                        <img
-                                                            src={img}
-                                                            alt="post"
-                                                            className="up-post-image"
-                                                            loading="lazy"
-                                                        />
-
-                                                        {
-                                                            post.images?.length > 1 && (
-
-                                                                <div className="up-post-badge">
-                                                                    {index + 1}/{post.images.length}
-                                                                </div>
-
-                                                            )
-                                                        }
-
-                                                    </div>
-
-                                                ))
-                                            }
-
-                                        </div>
-
-                                    </div>
-
-                                ))
-                            }
-
-                        </div>
-
+                        <button className="follow-btn" onClick={handleFollowClick}>
+                            {isFollowing ? "Unfollow" : "Follow"}
+                            {isFollowing ? <FiUserCheck size={14} /> : <FiUserPlus size={14} />}
+                        </button>
                     </div>
 
-                )
-            }
+                    <div className="up-posts-head">
+                        <h2>Posts <small>{String(profilePosts?.length || 0).padStart(2, "0")}</small></h2>
+                        <button className="up-grid-btn"><FiGrid size={14} /></button>
+                    </div>
 
+                    <div className="up-post-grid">
+                        {profilePosts?.map((post) => (
+                            <div className="up-post-card" key={post._id}>
+                                <img
+                                    src={post.images?.[0]}
+                                    alt="post"
+                                    className="up-post-image"
+                                    loading="lazy"
+                                />
+                                {post.images?.length > 1 && (
+                                    <div className="up-post-badge"><FiCopy size={14} /></div>
+                                )}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            )}
         </div>
     );
 };

@@ -19,6 +19,7 @@ app.use(morgan('dev'));
 app.use(cors({
     origin: [
         "http://localhost:5173",
+        "http://192.168.1.110:5173"
     ],
     credentials: true
 }));
@@ -27,10 +28,10 @@ app.use("/api/auth", authRoutes);
 app.use("/api/otp", otpRoutes);
 app.use("/api/post", postRoutes);
 app.use("/api/follow", followRoutes);
-app.use("/api/notifications",notificationRoutes)
-app.use("/api/comments",commentRoutes)
+app.use("/api/notifications", notificationRoutes)
+app.use("/api/comments", commentRoutes)
 app.use("/api/story", storyRoutes);
-app.use("/api/forgot",forgotPasswordRouter)
+app.use("/api/forgot", forgotPasswordRouter)
 app.use(errorHandler);
 export default app;
 

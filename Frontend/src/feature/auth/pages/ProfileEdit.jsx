@@ -3,8 +3,7 @@ import toast from "react-hot-toast";
 import "../style/ProfileEdit.scss";
 
 const DEFAULT_AVATAR = "https://via.placeholder.com/150";
-const COVER_IMAGE =
-  "https://plus.unsplash.com/premium_photo-1770404407478-e0174931dbd4?q=80&w=818&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D";
+
 const USERNAME_MIN = 3;
 const USERNAME_MAX = 30;
 const BIO_MAX = 150;
