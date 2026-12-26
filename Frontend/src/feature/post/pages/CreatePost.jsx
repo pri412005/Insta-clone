@@ -5,10 +5,11 @@ import { useAuth } from "../../auth/hook/useAuth";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import { FiUploadCloud, FiImage, FiX, FiPlus, FiArrowUpRight } from "react-icons/fi";
+import Logo from "../../../Componenet/Logo";
 
 const MAX_CAPTION = 2200;
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
-const ALLOWED_TYPES = ["image/png", "image/jpeg", "image/webp"];
+const ALLOWED_TYPES = ["image/png", "image/jpeg", "image/webp", "image/avif"];
 
 const CreatePost = () => {
   const [caption, setCaption] = useState("");
@@ -128,10 +129,7 @@ const CreatePost = () => {
     <div className="create-post-page">
       {/* ---------- Top header ---------- */}
       <header className="cp-header">
-        <div className="cp-brand" onClick={() => navigate("/")}>
-          <span className="cp-brand__logo">S</span>
-          <span className="cp-brand__name">SnapSphere</span>
-        </div>
+        <Logo />
 
         <div className="cp-user">
           <span className="cp-user__avatar">
@@ -221,7 +219,7 @@ const CreatePost = () => {
               type="file"
               multiple
               hidden
-              accept="image/png,image/jpeg,image/webp"
+              accept="image/png,image/jpeg,image/webp,image/avif"
               onChange={handleImageChange}
             />
           </div>
@@ -266,7 +264,7 @@ const CreatePost = () => {
                 className={`cp-btn cp-btn--primary ${isReady ? "is-ready" : ""}`}
                 disabled={createPostLoading}
               >
-               {createPostLoading ? "Sharing..." : "Share Post"}
+                {createPostLoading ? "Sharing..." : "Share Post"}
                 {!createPostLoading && <FiArrowUpRight />}
               </button>
             </div>

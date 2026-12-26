@@ -17,4 +17,6 @@ authRoutes.put("/updateprofile", identifyUser, upload.single("profileImage"), up
 authRoutes.get("/getAllUsers", identifyUser, getAllUsers);
 authRoutes.get("/getUserById/:id", identifyUser, getUserById);
 
+
+
 export default authRoutes;

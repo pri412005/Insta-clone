@@ -18,7 +18,7 @@ import ForgotVerifyOTP from '../feature/auth/pages/ForgotVerifyOTP'
 import ToastCleanup from '../Componenet/ToastCleanup'
 import { Outlet } from 'react-router-dom'
 import FollowNotificationPage from '../feature/notification/pages/FollowNoficationsPage'
-
+import ProtectedLayout from '../Componenet/ProtectedLayout'
 
 
 export const router = createBrowserRouter([
@@ -41,15 +41,24 @@ export const router = createBrowserRouter([
 
 
       // Protected routes
-      { path: "/", element: <Protected><Home /></Protected> },
-      { path: "/create-post", element: <Protected><CreatePost /></Protected> },
-      { path: "/profile", element: <Protected><Profile /></Protected> },
-      { path: "/profile/edit", element: <Protected><ProfileEdit /></Protected> },
-      { path: "/post/:postid", element: <Protected><PostDetails /></Protected> },
-      { path: "/search", element: <Protected><SearchBarPage /></Protected> },
-      { path: "/user/:id", element: <Protected><UserProfilePage /></Protected> },
-      { path: "/notifications", element: <Protected><FollowNotificationPage /></Protected> },
-      { path: "/saved", element: <Protected><Saved /></Protected> },
+      {
+        element: (
+          <Protected>
+            <ProtectedLayout />
+          </Protected>
+        ),
+        children: [
+          { path: "/", element: <Home /> },
+          { path: "/create-post", element: <CreatePost /> },
+          { path: "/profile", element: <Profile /> },
+          { path: "/profile/edit", element: <ProfileEdit /> },
+          { path: "/post/:postid", element: <PostDetails /> },
+          { path: "/search", element: <SearchBarPage /> },
+          { path: "/user/:id", element: <UserProfilePage /> },
+          { path: "/notifications", element: <FollowNotificationPage /> },
+          { path: "/saved", element: <Saved /> },
+        ],
+      }
     ]
   }
 ])

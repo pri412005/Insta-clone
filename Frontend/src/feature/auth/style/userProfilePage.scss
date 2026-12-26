@@ -21,9 +21,6 @@ body {
   padding: 0 !important;
   max-width: none !important;
   min-height: 100vh;
-  background: radial-gradient(circle at 15% 10%, #efe3fc 0%, transparent 45%),
-              radial-gradient(circle at 85% 30%, #fce4f2 0%, transparent 50%),
-              linear-gradient(180deg, #f5effc 0%, #fdf2f8 100%) fixed !important;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -36,6 +33,9 @@ body {
 
 .up-wrapper {
   color: $text;
+  background: radial-gradient(circle at 15% 10%, #efe3fc 0%, transparent 45%),
+              radial-gradient(circle at 85% 30%, #fcf3f8 0%, transparent 50%),
+              linear-gradient(180deg, #f5effc 0%, #fdfafc 100%) fixed !important;
 }
 
 // ---------- Topbar ----------
@@ -123,6 +123,7 @@ body {
   max-width: 960px;
   margin: 0 auto;
   padding: 32px 24px 48px;
+  
 }
 
 // ---------- Profile Header (Glassmorphic Card) ----------

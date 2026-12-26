@@ -2,6 +2,7 @@ import { useContext, useEffect } from "react";
 import { NotificationContext } from "../context/notification.context";
 import { getNotificationsApi, getUnreadCountApi, markAllAsReadApi } from "../service/notification.api.js";
 import { socket } from "../../../socket/socket.js";
+import toast from "react-hot-toast";
 
 export const useNotification = () => {
 
@@ -15,7 +16,7 @@ export const useNotification = () => {
 
             const data = await getNotificationsApi();
             console.log(data);
-            
+
 
             setNotifications(data.data);
 
@@ -56,11 +57,28 @@ export const useNotification = () => {
 
     }
     useEffect(() => {
+        handleGetUnreadCount();
+    }, []);
+    useEffect(() => {
 
         socket.on("newNotification", (data) => {
 
             setNotifications(prev => [data, ...prev]);
             setUnreadCount(prev => prev + 1);
+
+            const senderName = data?.sender?.username || "Someone";
+
+            if (data.type === "follow_request") {
+                toast(`${senderName} sent you a follow request`, {
+                    icon: "🔔",
+                    duration: 4000
+                });
+            } else if (data.type === "follow") {
+                toast(`${senderName} started following you`, {
+                    icon: "🔔",
+                    duration: 4000
+                });
+            }
 
         });
 

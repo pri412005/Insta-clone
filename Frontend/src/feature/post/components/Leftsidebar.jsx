@@ -4,10 +4,10 @@ import {
   FiFilm,
   FiMail,
   FiBell,
-  FiBookmark,
-  FiPlus,
+  FiSearch,
   FiUser,
   FiSettings,
+  FiBookmark
 } from "react-icons/fi";
 import "../style/Leftsidebar.scss";
 
@@ -18,6 +18,11 @@ const Leftsidebar = () => {
         <NavLink to="/" end className="menu-item">
           <FiHome />
           <span>Home</span>
+        </NavLink>
+
+        <NavLink to="/search" className="menu-item mobile-only">
+          <FiSearch />
+          <span>Search</span>
         </NavLink>
 
         <NavLink to="/reels" className="menu-item">
@@ -35,28 +40,23 @@ const Leftsidebar = () => {
           <span>Notifications</span>
         </NavLink>
 
-        <NavLink to="/saved" className="menu-item">
-          <FiBookmark />
-          <span>Saved</span>
-        </NavLink>
-
         <NavLink to="/profile" className="menu-item">
           <FiUser />
           <span>Profile</span>
         </NavLink>
 
+        <NavLink to="/saved" className="menu-item desktop-only">
+          <FiBookmark />
+          <span>Saved</span>
+        </NavLink>
+
         <div className="divider" />
 
-        <NavLink to="/create-post" className="menu-item">
-          <FiPlus />
-          <span>Create Post</span>
+        <NavLink to="/settings" className="menu-item desktop-only">
+          <FiSettings />
+          <span>Settings</span>
         </NavLink>
       </nav>
-
-      <NavLink to="/settings" className="menu-item menu-bottom">
-        <FiSettings />
-        <span>Settings</span>
-      </NavLink>
     </aside>
   );
 };

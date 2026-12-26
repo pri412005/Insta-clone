@@ -4,6 +4,7 @@ import { useAuth } from "../../auth/hook/useAuth";
 import { useNavigate } from "react-router-dom";
 import { usePost } from "../hook/usePost";
 import { usefollow } from "../../follow/hook/usefollow";
+import { getSuggestedUsers } from "../services/post.api";
 
 const readFlag = (key) => {
   try {
@@ -20,20 +21,39 @@ const writeFlag = (key) => {
     /* storage blocked, ignore */
   }
 };
-
-
 const Rightsidebar = () => {
   const { user } = useAuth();
-
+  const [suggested, setSuggested] = useState([]);
   const { postsCount, handleGetUserPosts } = usePost();
-  const { followStats } = usefollow();
+  const { followStats, handleToggleFollow } = usefollow();
   const navigate = useNavigate();
-
-  // Posts fetch hone se pehle postsCount 0 hota hai, tab card galat dikh jata tha
   const [postsFetched, setPostsFetched] = useState(false);
+  const [followed, setFollowed] = useState({});
+  const [loadingId, setLoadingId] = useState(null);
+
+  const onFollow = async (id) => {
+    setLoadingId(id);
+    try {
+      await handleToggleFollow(id);
+      setFollowed((prev) => ({ ...prev, [id]: !prev[id] }));
+    } catch (err) {
+      console.log(err.response?.data || err.message);
+    } finally {
+      setLoadingId(null);
+    }
+  };
 
   useEffect(() => {
     Promise.resolve(handleGetUserPosts()).finally(() => setPostsFetched(true));
+  }, []);
+  useEffect(() => {
+    getSuggestedUsers()
+      .then((users) => {
+        setSuggested(users || []);
+      })
+      .catch((err) =>
+        console.log("error:", err.response?.status, err.response?.data || err.message)
+      );
   }, []);
 
   // Ek baar profile complete ho gayi to hamesha ke liye hide (is browser me)
@@ -64,7 +84,9 @@ const Rightsidebar = () => {
   const showCompletion = ready && !wasComplete && percent < 100;
 
   return (
-    <aside className="right-sidebar">
+    <div
+      className="right-sidebar"
+    >
       {/* Profile */}
       <div className="current-user card">
         <div className="user-info">
@@ -99,6 +121,8 @@ const Rightsidebar = () => {
           </div>
         </div>
       </div>
+
+
 
       {/* Profile completion */}
       {showCompletion && (
@@ -136,13 +160,33 @@ const Rightsidebar = () => {
           )}
         </div>
       )}
+      {suggested.length > 0 && (
+        <div className="card">
+          <h4 className="sidebar-title">Suggested for you</h4>
 
+          {suggested.map((u) => (
+            <div className="user" key={u._id}>
+              <img src={u.profileImage || "https://ik.imagekit.io/ugywijw7c/download.png?updatedAt=1771150770486"} alt={u.username} />
+              <div className="user-info">
+                <div className="username">{u.username}</div>
+              </div>
+              <button
+                className="follow-btn"
+                onClick={() => onFollow(u._id)}
+                disabled={loadingId !== null}    
+              >
+                {followed[u._id] ? "Following" : "Follow"}
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
       {/* Footer */}
       <div className="sidebar-footer">
         <p>About • Help • Press • API • Jobs • Privacy</p>
-        <p className="copyright">© 2026 Pixora</p>
+        <p className="copyright">© 2026 SnapSphere</p>
       </div>
-    </aside>
+    </div>
   );
 };
 

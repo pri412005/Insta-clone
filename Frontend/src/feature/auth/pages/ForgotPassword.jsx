@@ -1,8 +1,9 @@
-import  { useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useForgotPassword } from "../hook/useForgotPassword";
 import "../style/ForgotPassword.scss";
- 
+import Logo from "../../../Componenet/Logo";
+
 
 const MailIcon = () => (
   <svg viewBox="0 0 24 24" fill="none">
@@ -88,11 +89,9 @@ const ForgotPassword = () => {
 
       {/* Left Section */}
       <section className="forgot-left">
-
-        <Link to="/login" className="brand">
-          <span className="brand-logo">S</span>
-          <span className="brand-name">SnapSphere</span>
-        </Link>
+    <div className="logo-name-hide">
+          <Logo />
+    </div>
 
         <div className="left-content">
 

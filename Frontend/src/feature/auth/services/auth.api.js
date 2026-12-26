@@ -60,7 +60,7 @@ export async function getUserByIdApi(id) {
             withCredentials: true,
         }
     );
-
     return res.data;
 }
+
 

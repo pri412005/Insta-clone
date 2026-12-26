@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../hook/useAuth'
 import { useFormHandler } from '../hook/useformhandler'
 import "../style/verifyotp.scss"
+import Logo from '../../../Componenet/Logo'
 
 const OTP_LENGTH = 6
 const RESEND_SECONDS = 30
@@ -92,11 +93,9 @@ const VerifyOTP = () => {
     return (
         <main className="verifyotp-page">
             <div className="verify-card">
-
-                <div className="brand">
-                    <span className="brand-icon">S</span>
-                    <span className="brand-name">SnapSphere</span>
-                </div>
+             <div className='logo'>
+                   <Logo />
+             </div>
 
                 {/* Badge */}
                 <div className="badge">

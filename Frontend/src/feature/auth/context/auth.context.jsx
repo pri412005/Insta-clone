@@ -1,5 +1,6 @@
 import { createContext, useEffect, useState } from 'react'
 import { getCurrentUser } from '../services/auth.api'
+import { socket } from '../../../socket/socket'
 
 export const AuthContext = createContext()
 
@@ -32,6 +33,35 @@ export const AuthProvider = ({ children }) => {
             setAuthLoading(false)
         }
     }
+useEffect(() => {
+
+    if (!user) return;
+
+    const userId = user._id || user.id;
+
+    if (!userId) {
+        console.log("User ID missing:", user);
+        return;
+    }
+
+    const joinRoom = () => {
+
+        socket.emit("join", userId);
+    };
+
+
+    socket.on("connect", joinRoom);
+
+    if (socket.connected) {
+        joinRoom();
+    }
+
+    return () => {
+        socket.off("connect", joinRoom);
+        socket.off("connect_error", handleError);
+    };
+}, [user]);
+
     useEffect(() => {
         handlegetCurrentUser()
     }, [])

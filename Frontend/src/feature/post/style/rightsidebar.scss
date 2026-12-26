@@ -1,254 +1,200 @@
 .right-sidebar {
-  width: 300px;
+  box-sizing: border-box;
   flex-shrink: 0;
-  padding: 20px;
-}
+  width: 300px;
 
-@media (max-width: 1280px) {
-  .right-sidebar {
-    width: 260px;
-    padding: 16px;
-  }
-}
-
-@media (max-width: 768px) {
-  .right-sidebar {
-    width: 100%;
-    padding: 12px;
-  }
-}
-
-/* reusable card */
-.card,
-.sidebar-card {
-  background: #fff;
-  border-radius: 12px;
-  padding: 14px;
-  margin-bottom: 16px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-}
-
-/* ================= USER ================= */
-.current-user {
-  display: flex;
-  align-items: start;
-  flex-direction: column;
-  gap: 10px;
-
-  img {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    object-fit: cover;
+  .card,
+  .sidebar-card {
+    margin-bottom: 16px;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #e6dcfb;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(124, 58, 237, 0.1);
   }
 
-  .user-info {
-    flex: 1;
-
-    .username {
-      font-weight: 600;
-      font-size: 14px;
-    }
-
-    .subtext {
-      font-size: 12px;
-      color: #8e8e8e;
-    }
-  }
-}
-
-/* ================= TITLE ================= */
-.sidebar-title {
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 10px;
-}
-
-/* ================= STATS ================= */
-.stats {
-  display: flex;
-  justify-content: space-between;
-  text-align: center;
-
-  div {
-    flex: 1;
-  }
-
-  .stat-number {
-    font-weight: 700;
-    font-size: 15px;
-  }
-
-  span {
-    font-size: 12px;
-    color: #8e8e8e;
-  }
-}
-
-/* ================= SUGGESTED ================= */
-.suggested-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  .see-all {
-    background: none;
-    border: none;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-}
-
-.user {
-  display: flex;
-  align-items: center;
-  margin-top: 10px;
-  gap: 10px;
-
-  img {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-  }
-
-  .user-info {
-    flex: 1;
-
-    .username {
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .subtext {
-      font-size: 11px;
-      color: #8e8e8e;
-    }
-  }
-
-  .follow-btn {
-    background: #0095f6;
-    color: #fff;
-    border: none;
-    padding: 5px 10px;
-    font-size: 12px;
-    border-radius: 6px;
-    cursor: pointer;
-  }
-}
-
-/* ================= ACTIVITY ================= */
-.activity {
-  p {
-    font-size: 12px;
-    margin: 6px 0;
-    color: #333;
-  }
-
-  strong {
-    font-weight: 600;
-  }
-}
-
-/* ================= EMPTY TEXT ================= */
-.empty-text {
-  font-size: 12px;
-  color: #999;
-  margin-top: 6px;
-}
-
-/* ================= FOOTER ================= */
-.sidebar-footer {
-  font-size: 11px;
-  color: #c7c7c7;
-  line-height: 1.5;
-
-  p {
-    margin: 5px 0;
-  }
-
-  .copyright {
-    margin-top: 8px;
-  }
-}
-// rightsidebar.scss ke END me paste kar do.
-// Purane .suggested-header, .see-all, .empty-text ki ab zaroorat nahi, hata sakti ho.
-
-.right-sidebar {
-  .card-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  .sidebar-title {
     margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: 600;
+  }
 
-    .sidebar-title {
-      margin: 0;
+  // Profile
+  .current-user {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: linear-gradient(160deg, #f3edff, #fff 60%);
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    img {
+      width: 60px;
+      height: 60px;
+      padding: 2px;
+      border: 2px solid #ec4899;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .username {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .subtext {
+      font-size: 14px;
+      color: #8e8e8e;
     }
   }
 
-  .progress-label {
-    font-size: 13px;
+  .button {
+    padding: 13px;
+    font-size: 15px;
     font-weight: 600;
-    color: #ff4d6d;
+    color: #fff;
+    background: linear-gradient(90deg, #7c3aed, #ec4899);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  // Stats
+  .stats {
+    display: flex;
+    gap: 8px;
+    text-align: center;
+
+    div {
+      flex: 1;
+      padding: 12px 4px;
+      background: #f6f2ff;
+      border-radius: 12px;
+    }
+
+    span {
+      font-size: 13px;
+      color: #8e8e8e;
+    }
+
+    .stat-number {
+      font-size: 26px;
+      font-weight: 700;
+      color: #7c3aed;
+    }
   }
 
   // Profile completion
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .progress-label {
+    font-weight: 600;
+    color: #7c3aed;
+  }
+
   .progress-bar {
     height: 6px;
-    border-radius: 999px;
-    background: #f0e9f7;
-    overflow: hidden;
     margin-bottom: 14px;
+    background: #f0e9f7;
+    border-radius: 999px;
+    overflow: hidden;
   }
 
   .progress-fill {
     height: 100%;
-    border-radius: inherit;
-    background: linear-gradient(90deg, #ff4d6d, #ff7a90);
-    transition: width 0.4s ease;
+    background: linear-gradient(90deg, #7c3aed, #ec4899);
   }
 
   .checklist {
-    list-style: none;
     margin: 0 0 14px;
     padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    list-style: none;
 
     li {
       display: flex;
-      align-items: center;
       gap: 10px;
+      margin-bottom: 8px;
       font-size: 13px;
-      color: #444;
 
       &.done {
         color: #9a9a9a;
         text-decoration: line-through;
       }
     }
+  }
 
-    .check-dot {
-      flex: none;
-      width: 18px;
-      height: 18px;
+  // Suggested users
+  .user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+
+    img {
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      border: 1.5px solid #d6c9e6;
-      display: grid;
-      place-items: center;
-      font-size: 11px;
-      color: #fff;
+      object-fit: cover;
     }
 
-    .done .check-dot {
-      background: #ff4d6d;
-      border-color: #ff4d6d;
+    .user-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .username {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .follow-btn {
+      padding: 8px 20px;
+      font-size: 14px;
+      color: #fff;
+      background: #7c3aed;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
     }
   }
 
-  .button.small {
-    padding: 8px 12px;
-    font-size: 13px;
+  // Footer
+  .sidebar-footer {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #a3a3a3;
+  }
+}
+
+// Desktop: scroll bina scrollbar ke
+@media (min-width: 1025px) {
+  .right-sidebar {
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    height: calc(100vh - 62px);
+    overflow-y: auto;
+    padding: 2px 0 40px;
+    scrollbar-width: none;
+  }
+}
+// Sidebar ko right khiskao
+@media (min-width: 1281px) {
+  .right-sidebar {
+    transform: translateX(100px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .right-sidebar {
+    display: none;
   }
 }

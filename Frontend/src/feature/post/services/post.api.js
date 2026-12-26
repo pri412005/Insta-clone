@@ -34,4 +34,8 @@ export const toggleSavePostApi = async (postId) => {
     );
     return response.data;
 };
+export const getSuggestedUsers = async () => {
+  const res = await api.get("/suggested");
+  return res.data.users;
+};
 

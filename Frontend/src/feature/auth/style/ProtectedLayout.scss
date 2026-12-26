@@ -1,0 +1,18 @@
+.protected-layout {
+  display: flex;
+  align-items: flex-start;
+  min-height: calc(100vh - 68px);
+}
+
+.protected-content {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (min-width: 769px) {
+  .protected-layout.non-home-page {
+    .left-sidebar {
+      display: none;
+    }
+  }
+}

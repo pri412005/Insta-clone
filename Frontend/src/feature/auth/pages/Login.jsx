@@ -12,6 +12,7 @@ import { FcGoogle } from "react-icons/fc";
 import { useAuth } from "../hook/useAuth";
 import { useFormHandler } from "../hook/useformhandler";
 import "../style/login.scss"
+import Logo from "../../../Componenet/Logo";
 
 
 const Login = () => {
@@ -27,7 +28,7 @@ const Login = () => {
 
     async function handleSubmit(e) {
         e.preventDefault();
-       await submit({ email, password }, () => navigate("/"));
+        await submit({ email, password }, () => navigate("/"));
     }
 
     function handleGoogleLogin() {
@@ -55,12 +56,9 @@ const Login = () => {
                 <div className="login-visual__gradient login-visual__gradient--bottom" />
 
                 {/* Logo */}
-                <Link to="/" className="brand-logo">
-                    <div className="reg-brand">
-                        <span className="reg-brand__logo">S</span>
-                        <span className="reg-brand__name">SnapSphere</span>
-                    </div>
-                </Link>
+                <div className="brand-logo">
+                    <Logo />
+                </div>
 
                 {/* Hero Content */}
                 <div className="login-hero">
@@ -135,10 +133,9 @@ const Login = () => {
                 <div className="login-container">
 
                     {/* Logo - MOBILE */}
-                    <Link to="/" className="reg-brand reg-brand--mobile">
-                        <span className="reg-brand__logo">S</span>
-                        <span className="reg-brand__name">SnapSphere</span>
-                    </Link>
+                    <div className="reg-brand--mobile">
+                        <Logo />
+                    </div>
 
                     {/* Heading */}
                     <div className="login-heading">

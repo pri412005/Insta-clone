@@ -1,12 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&display=swap");
-
 .login-page {
   min-height: 100vh;
   display: grid;
   grid-template-columns: 54% 46%;
   background: #fcfafd;
   color: #30243b;
-  font-family: Arial, sans-serif;
+
 }
 
 // LEFT VISUAL SECTION
@@ -48,51 +46,6 @@
     padding-top: 24px;
     color: #9688a2;
     font-size: 12px;
-  }
-}
-
-
-// BRAND LOGO
-
-.reg-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  width: fit-content;
-  text-decoration: none;
-
-  &__logo {
-      width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    border-radius: 12px;
-    background: linear-gradient(
-      135deg,
-      #7c4ddf 0%,
-      #a456d6 50%,
-      #f2608f 100%
-    );
-    color: #fff;
-    font-size: 24px;
-    font-weight: 700;
-    box-shadow: 0 8px 20px rgba(124, 77, 223, 0.35);
-  }
-
-  &__name {
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: 26px;
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.2px;
-    color: #1d0f4a;
-  }
-
-  &--mobile {
-    display: none;
-    margin: 0 auto 22px;
   }
 }
 
@@ -477,7 +430,9 @@
     text-underline-offset: 2px;
   }
 }
-
+.reg-brand--mobile{
+  display: none;
+}
 // RESPONSIVE DESIGN
 
 @media (max-width: 1100px) {
@@ -529,7 +484,7 @@
     margin-right: auto;
   }
 
-  .login-container .reg-brand.reg-brand--mobile {
+  .login-container .reg-brand--mobile {
     display: flex;
     width: 100%;
     justify-content: center;
@@ -555,9 +510,5 @@
 
   .login-heading h2 {
     font-size: 32px;
-  }
-
-  .reg-brand__name {
-    font-size: 21px;
   }
 }

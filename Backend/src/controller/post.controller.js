@@ -308,3 +308,17 @@ export const getExploreFeed = asyncHandler(async (req, res) => {
 
   });
 });
+export const getSuggestedUsers = asyncHandler(async (req, res) => {
+    // jinko pehle se follow kiya hai
+    const followingIds = await followModel
+        .find({ follower: req.user.id })
+        .distinct("following");
+
+    const users = await authModel
+        .find({ _id: { $nin: [...followingIds, req.user.id] } })
+        .select("username profileImage")
+        .limit(5)
+        .lean();
+
+    res.status(200).json({ success: true, users });
+});

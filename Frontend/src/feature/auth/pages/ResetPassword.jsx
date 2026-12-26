@@ -12,6 +12,7 @@ import {
 
 import { useForgotPassword } from "../hook/useForgotPassword";
 import "../style/ResetPassword.scss";
+import Logo from "../../../Componenet/Logo";
 
 const ResetPassword = () => {
   const navigate = useNavigate();
@@ -95,10 +96,9 @@ const ResetPassword = () => {
       {/* ================= LEFT HERO ================= */}
       <aside className="reset-hero">
         <div className="reset-hero__top">
-          <div className="brand">
-            <span className="brand-logo">S</span>
-            <span className="brand-name">SnapSphere</span>
-          </div>
+         <div className="logo">
+           <Logo />
+         </div>
           <span className="reset-step">02 / 02</span>
         </div>
 

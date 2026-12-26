@@ -5,6 +5,7 @@ import BackButton from "../../../Componenet/Pageheader";
 import { usefollow } from "../../follow/hook/usefollow";
 import { useParams, Link } from "react-router-dom";
 import { FiCheckCircle, FiCopy, FiGrid, FiUserPlus, FiUserCheck } from "react-icons/fi";
+import Logo from "../../../Componenet/Logo";
 
 const UserProfilePage = () => {
     const { id } = useParams();
@@ -46,16 +47,12 @@ const UserProfilePage = () => {
                     <div className="userprofile-page-header">
                         <BackButton />
                     </div>
-
-                    <div className="reg-brand" onClick={() => navigate("/")}>
-                        <span className="reg-brand__logo">S</span>
-                        <span className="reg-brand__name">SnapSphere</span>
-                    </div>
+                    <Logo />
                 </div>
 
                 <Link to="/profile" className="up-me-ring">
                     <img
-                        src={user?.profileImage || "/default-avatar.png"}
+                        src={user?.profileImage || "https://ik.imagekit.io/ugywijw7c/download.png?updatedAt=1771150770486"}
                         alt={user?.username || "me"}
                     />
                 </Link>

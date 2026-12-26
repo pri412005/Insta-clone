@@ -81,7 +81,6 @@ const SearchBarPage = () => {
 
     return (
         <div className="sp-search-page">
-            <Navbar />
 
             <div className="sp-search-wrap">
                 <div className="sp-search-header">

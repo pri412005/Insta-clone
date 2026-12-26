@@ -14,6 +14,7 @@ import { FcGoogle } from "react-icons/fc";
 import { useAuth } from "../hook/useAuth";
 import { useFormHandler } from "../hook/useformhandler";
 import "../style/register.scss";
+import Logo from "../../../Componenet/Logo";
 
 const PHOTOS = [
   "images/loginpageImg2.jfif",
@@ -68,10 +69,7 @@ const Register = () => {
     <main className="register-page">
       {/* LEFT : HERO */}
       <section className="reg-hero">
-        <div className="reg-brand">
-          <span className="reg-brand__logo">S</span>
-          <span className="reg-brand__name">SnapSphere</span>
-        </div>
+        <Logo />
 
         <div className="reg-hero__text">
           <span className="reg-hero__badge">
@@ -141,10 +139,9 @@ const Register = () => {
         <div className="reg-card">
 
           {/* MOBILE BRAND - SAME AS LOGIN */}
-          <Link to="/" className="reg-brand reg-brand--mobile">
-            <span className="reg-brand__logo">S</span>
-            <span className="reg-brand__name">SnapSphere</span>
-          </Link>
+          <div className="reg-mobile-logo">
+            <Logo />
+          </div>
 
           <div className="reg-step">
             <span className="reg-step__bar" />

@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
@@ -13,6 +12,7 @@ import { HiSparkles } from "react-icons/hi";
 
 import "../style/VerifyForgotPasswordOTP.scss";
 import { useForgotPassword } from "../hook/useForgotPassword";
+import Logo from "../../../Componenet/Logo";
 
 const OTP_LENGTH = 6;
 const RESEND_SECONDS = 60;
@@ -162,10 +162,9 @@ const ForgotVerifyOTP = () => {
       {/* LEFT PANEL */}
       <aside className="otp-hero">
         <div className="otp-hero__top">
-          <div className="brand">
-            <span className="brand-logo">S</span>
-            <span className="brand-name">SnapSphere</span>
-          </div>
+        <div className="logo">
+          <Logo/>
+        </div>
 
           <span className="otp-pill">
             <i className="otp-pill__dot" />

@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import {
   FiSearch,
-  FiPlusSquare,
   FiBell,
   FiHome,
   FiMail,
@@ -14,6 +13,7 @@ import {
 import "../feature/shared/style/navbar.scss";
 import { useNotification } from "../feature/notification/hook/useNotification";
 import { useAuth } from "../feature/auth/hook/useAuth";
+import Logo from "./Logo";
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -62,11 +62,9 @@ const Navbar = () => {
 
   return (
     <nav className="navbar">
-      {/* Brand */}
-      <div className="reg-brand" onClick={() => navigate("/")}>
-        <span className="reg-brand__logo">S</span>
-        <span className="reg-brand__name">SnapSphere</span>
-      </div>
+     <div className="hide">
+       <Logo />
+     </div>
 
       {/* Search bar */}
       <form className="nav-search" onSubmit={onSearchSubmit} role="search">
@@ -90,15 +88,6 @@ const Navbar = () => {
           onClick={() => navigate("/")}
         >
           <FiHome />
-        </button>
-
-        <button
-          type="button"
-          className="icon-btn"
-          aria-label="Create post"
-          onClick={() => navigate("/create-post")}
-        >
-          <FiPlusSquare />
         </button>
 
         <button
