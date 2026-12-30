@@ -1,44 +1,54 @@
-const mongoose = require("mongoose");
+
+import mongoose from "mongoose";
 
 const storySchema = new mongoose.Schema({
-  user: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "User",
-    required: true
-  },
-  imageUrl: { type: String, required: true },     
-  imageFileId: { type: String, required: true },    
-  type: {
-    type: String,
-    enum: ["ai", "custom"],
-    default: "custom"
-  },
-  overlay: {
-    text: { type: String, default: "" },
-    textPosition: {
-      x: { type: Number, default: 50 },
-      y: { type: Number, default: 80 }
+
+    user: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true
     },
-    textColor: { type: String, default: "#ffffff" },
-    emojis: [
-      {
-        emoji: String,
-        x: Number,
-        y: Number
-      }
+
+    imageUrl: {
+        type: String,
+        required: true
+    },
+
+    imageFileId: {
+        type: String,
+        required: true
+    },
+
+    viewers: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User"
+    }],
+    textOverlays: [
+        {
+            text: { type: String, required: true },
+            x: { type: Number, default: 50 },
+            y: { type: Number, default: 50 },
+            color: { type: String, default: "#ffffff" },
+            size: { type: Number, default: 24 }
+        }
     ],
-    filter: { type: String, default: "none" }
-  },
-  music: {
-    songId: { type: mongoose.Schema.Types.ObjectId, ref: "Music" },
-    startTime: { type: Number, default: 0 } 
-  },
-  createdAt: { type: Date, default: Date.now },
-  expiresAt: {
-    type: Date,
-    default: () => new Date(Date.now() + 24 * 60 * 60 * 1000) 
-  }
-});
+    emojiOverlays: [
+        {
+            emoji: { type: String, required: true },
+            x: { type: Number, default: 50 },
+            y: { type: Number, default: 50 },
+            size: { type: Number, default: 42 }
+        }
+    ],
+    expiresAt: {
+        type: Date,
+        required: true,
+        default: () => new Date(Date.now() + 24 * 60 * 60 * 1000)
+    }
+
+}, { timestamps: true });
+
+storySchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
 const storyModel = mongoose.model("Story", storySchema);
 

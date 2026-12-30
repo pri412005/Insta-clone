@@ -1,124 +1,115 @@
+import Imagekit, { toFile } from "@imagekit/nodejs";
 import asyncHandler from "../utils/asyncHandler.js";
-import AppError from "../utils/AppError.js"
+import AppError from "../utils/AppError.js";
+import storyModel from "../model/story.model.js";
+
+const imagekit = new Imagekit({
+    publicKey: process.env.IMAGEKIT_PUBLIC_KEY,
+    privateKey: process.env.IMAGEKIT_PRIVATE_KEY,
+    urlEndpoint: process.env.IMAGEKIT_URL_ENDPOINT
+});
 
 
-export const getAIStorySuggestion = asyncHandler(async (req, res, next) => {
-    const { prompt } = req.body;
-    const imageUrl = req.file?.path; 
+export const createStory = asyncHandler(async (req, res, next) => {
 
-    if (!imageUrl) {
+    // 1. Check image
+    if (!req.file) {
         return next(new AppError("Image is required", 400));
     }
-    if (!prompt) {
-        return next(new AppError("Prompt is required", 400));
+
+    // 2. Check image type
+    if (!req.file.mimetype.startsWith("image/")) {
+        return next(new AppError("Only image files are allowed", 400));
     }
 
-    const aiResponse = await fetch("https://api.anthropic.com/v1/messages", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            "x-api-key": process.env.ANTHROPIC_API_KEY,
-            "anthropic-version": "2023-06-01"
-        },
-        body: JSON.stringify({
-            model: "claude-sonnet-4-6",
-            max_tokens: 500,
-            messages: [
-                {
-                    role: "user",
-                    content: [
-                        {
-                            type: "image",
-                            source: { type: "url", url: imageUrl }
-                        },
-                        {
-                            type: "text",
-                            text: `Tum ek social media story designer ho. Is image ko dekho aur user ke prompt "${prompt}" ke basis pe ek story suggestion do. Sirf JSON format mein reply karo, koi extra text nahi. Format:
-                            {
-                              "textOverlay": { "content": "string", "position": {"x": number, "y": number}, "color": "hex code" },
-                              "emojis": [{"emoji": "string", "position": {"x": number, "y": number}}],
-                              "moodTags": ["string"]
-                            }`
-                        }
-                    ]
-                }
-            ]
-        })
-    });
+    // 3. Get overlay data from request body
+    let textOverlays = [];
+    let emojiOverlays = [];
 
-    const data = await aiResponse.json();
-
-    let suggestion;
     try {
-        const rawText = data.content[0].text.replace(/```json|```/g, "").trim();
-        suggestion = JSON.parse(rawText);
-    } catch (err) {
-        return next(new AppError("AI response could not be processed", 500));
+        textOverlays = req.body.textOverlays
+            ? JSON.parse(req.body.textOverlays)
+            : [];
+
+        emojiOverlays = req.body.emojiOverlays
+            ? JSON.parse(req.body.emojiOverlays)
+            : [];
+
+    } catch (error) {
+        return next(new AppError("Invalid overlay data", 400));
     }
 
-    const matchedMusic = await Music.findOne({
-        moodTags: { $in: suggestion.moodTags }
+    // 4. Upload image to ImageKit
+    const fileName = `story_${Date.now()}.jpg`;
+
+    const uploaded = await imagekit.files.upload({
+        file: await toFile(
+            Buffer.from(req.file.buffer),
+            fileName
+        ),
+        fileName,
+        folder: "story_images"
     });
+
+    // 5. Save story in MongoDB
+    let story;
+
+    try {
+        story = await storyModel.create({
+            user: req.user.id,
+            imageUrl: uploaded.url,
+            imageFileId: uploaded.fileId,
+            textOverlays,
+            emojiOverlays,
+            expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000)
+        });
+
+    } catch (error) {
+
+        // MongoDB failure par ImageKit image delete karo
+        try {
+            await imagekit.files.deleteFile(uploaded.fileId);
+        } catch (cleanupError) {
+            console.error(
+                "Story image cleanup failed:",
+                uploaded.fileId,
+                cleanupError
+            );
+        }
+
+        throw error;
+    }
+
+    // 6. Success response
+    res.status(201).json({
+        status: true,
+        message: "Story created successfully",
+        data: story
+    });
+});
+export const getMyStories = asyncHandler(async (req, res) => {
+
+    const stories = await storyModel.find({
+        user: req.user.id,
+        expiresAt: { $gt: new Date() }
+    }).sort({ createdAt: -1 });
 
     res.status(200).json({
-        success: true,
-        data: {
-            imageUrl,
-            textOverlay: suggestion.textOverlay,
-            emojis: suggestion.emojis,
-            music: matchedMusic ? {
-                musicId: matchedMusic._id,
-                title: matchedMusic.title,
-                audioUrl: matchedMusic.audioUrl
-            } : null
-        }
+        status: true,
+        data: stories
+    });
+});
+export const getStoryFeed = asyncHandler(async (req, res) => {
+
+    const stories = await storyModel.find({
+        expiresAt: { $gt: new Date() }
+    })
+        .populate("user", "username profileImage")
+        .sort({ createdAt: 1 });
+
+    res.status(200).json({
+        status: true,
+        stories
     });
 });
 
-export const saveStoryFromSuggestion = asyncHandler(async (req, res, next) => {
-    const { imageUrl, textOverlay, emojis, music } = req.body;
-    const userId = req.user._id;
-
-    if (!imageUrl) {
-        return next(new AppError("Image is required", 400));
-    }
-
-    const newStory = await Story.create({
-        user: userId,
-        imageUrl,
-        textOverlay,
-        emojis,
-        music,
-        isAIGenerated: true
-    });
-
-    res.status(201).json({
-        success: true,
-        message: "Story posted successfully",
-        data: newStory
-    });
-});
-
-export const saveCustomStory = asyncHandler(async (req, res, next) => {
-    const { imageUrl, textOverlay, emojis, music } = req.body;
-    const userId = req.user._id;
-
-    if (!imageUrl) {
-        return next(new AppError("Image is required", 400));
-    }
-
-    const newStory = await Story.create({
-        user: userId,
-        imageUrl,
-        textOverlay,
-        emojis,
-        music,
-        isAIGenerated: false
-    });
-
-    res.status(201).json({
-        success: true,
-        message: "Custom story posted successfully",
-        data: newStory
-    });
-});

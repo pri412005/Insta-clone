@@ -1,0 +1,432 @@
+$blue: #2442e0;
+$cream: #f1eee8;
+$line: #dfdbd3;
+$muted: #827e76;
+
+button {
+  cursor: pointer;
+}
+
+.story-section {
+  display: flex;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+}
+
+.story-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.story-image {
+  position: relative;
+  width: 72px;
+  height: 72px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 2px solid $blue;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+}
+
+.add-story-icon {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: #fff;
+  background: $blue;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+
+// ---------- Add to story ----------
+.composer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  background: $cream;
+  color: #1c1b19;
+}
+
+.composer-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  border-bottom: 1px solid $line;
+
+  h2 {
+    margin: 0 auto 0 0;
+    font-size: 20px;
+  }
+
+  button:disabled {
+    opacity: 0.6;
+  }
+}
+
+.composer-close {
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid $line;
+  border-radius: 50%;
+}
+
+.composer-share {
+  padding: 10px 20px;
+  font-weight: 600;
+  color: #fff;
+  background: $blue;
+  border: none;
+  border-radius: 24px;
+}
+
+.composer-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.composer-preview {
+  position: relative;
+  flex-shrink: 0;
+  width: min(280px, calc((100vh - 140px) * 0.5625));
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.composer-panel {
+  width: 100%;
+  max-width: 340px;
+
+  h3 {
+    margin: 16px 0 10px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: $muted;
+  }
+
+  p {
+    font-size: 13px;
+    color: $muted;
+  }
+}
+
+.composer-roll {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 4px;
+
+  button {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    padding: 2px;
+    font-size: 24px;
+    color: $muted;
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: 12px;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .is-selected {
+    border-color: $blue;
+  }
+}
+
+.composer-caption {
+  position: relative;
+
+  textarea {
+    box-sizing: border-box;
+    width: 100%;
+    height: 76px;
+    padding: 12px;
+    font: inherit;
+    color: inherit;
+    background: #faf9f6;
+    border: 1px solid $line;
+    border-radius: 12px;
+    outline: none;
+    resize: none;
+  }
+
+  textarea:focus {
+    border-color: $blue;
+  }
+
+  small {
+    position: absolute;
+    right: 10px;
+    bottom: 12px;
+    color: $muted;
+  }
+}
+
+@media (max-width: 700px) {
+  .composer-header {
+    padding: 10px 12px;
+  }
+
+  .composer-body {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 16px 8px;
+  }
+
+  .composer-preview {
+    width: min(55vw, 240px);
+  }
+}
+
+// ---------- Viewer ----------
+.story-editor-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 15, 18, 0.94);
+}
+
+.story-viewer {
+  position: relative;
+  width: min(100vw, 420px, calc((100vh - 32px) * 0.5625));
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  color: #fff;
+  background: #000;
+  border-radius: 12px;
+}
+
+.story-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-overlay {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-weight: 700;
+    white-space: pre-wrap;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.story-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 32px 12px 14px;
+  font-size: 14px;
+  color: #fff;
+  overflow-wrap: anywhere;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
+}
+
+.story-nav {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: transparent;
+  border: none;
+
+  &--prev {
+    left: 0;
+  }
+
+  &--next {
+    right: 0;
+  }
+}
+
+.story-progress {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  gap: 4px;
+
+  span {
+    flex: 1;
+    height: 3px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.35);
+  }
+
+  .is-done {
+    background: #fff;
+  }
+
+  .is-active::after {
+    content: "";
+    display: block;
+    height: 100%;
+    background: #fff;
+    animation: story-fill 5s linear forwards;
+  }
+}
+
+@keyframes story-fill {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+.story-user {
+  position: absolute;
+  top: 20px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+
+  img {
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+}
+
+.story-close {
+  position: absolute;
+  top: 18px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  font-size: 20px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.4);
+  border: none;
+  border-radius: 50%;
+}
+.composer-preview img,
+.story-photo {
+  object-fit: contain;
+}
+
+.composer-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  button {
+    padding: 8px 16px;
+    background: #fff;
+    border: 1px solid #dfdbd3;
+    border-radius: 20px;
+  }
+
+  .is-selected {
+    color: #fff;
+    background: #2442e0;
+    border-color: #2442e0;
+  }
+}
+.composer-preview,
+.story-viewer {
+  container-type: inline-size;
+}
+
+.composer-body {
+  align-items: safe center;
+}
+
+.story-overlay {
+  line-height: 1.2;
+  user-select: none;
+
+  &.is-editable {
+    cursor: grab;
+    touch-action: none;
+    border: 1px dashed transparent;
+  }
+
+  &.is-selected {
+    border-color: #fff;
+  }
+}
+
+.composer-edit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+
+  input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 12px;
+    border: 1px solid #dfdbd3;
+    border-radius: 10px;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+
+    input {
+      flex: 1;
+    }
+  }
+}
+.story-section {
+  gap: 16px;
+  overflow-x: auto;
+}
+
+.story-item {
+  flex-shrink: 0;
+}
