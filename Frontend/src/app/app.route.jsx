@@ -19,6 +19,7 @@ import ToastCleanup from '../Componenet/ToastCleanup'
 import { Outlet } from 'react-router-dom'
 import FollowNotificationPage from '../feature/notification/pages/FollowNoficationsPage'
 import ProtectedLayout from '../Componenet/ProtectedLayout'
+import Reels from '../feature/reel/pages/Reels'
 
 
 export const router = createBrowserRouter([
@@ -57,6 +58,7 @@ export const router = createBrowserRouter([
           { path: "/user/:id", element: <UserProfilePage /> },
           { path: "/notifications", element: <FollowNotificationPage /> },
           { path: "/saved", element: <Saved /> },
+          { path: "/reels", element: <Reels /> }
         ],
       }
     ]

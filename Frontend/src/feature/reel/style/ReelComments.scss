@@ -1,0 +1,143 @@
+.side-panel .comments {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: #2b211c;
+
+    .comments-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 20px;
+
+        h4 {
+            margin: 0;
+            font-size: 15px;
+        }
+
+        span {
+            margin-left: 6px;
+            font-weight: 400;
+            color: #8d8178;
+        }
+
+        button {
+            display: none;
+            font-size: 20px;
+        }
+
+        ul {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .no-comments {
+            margin: auto;
+        }
+    }
+
+    .comments-error {
+        margin: 0 20px 8px;
+        color: #d33;
+        font-size: 13px;
+    }
+
+    ul {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        margin: 0;
+        padding: 0 20px;
+        list-style: none;
+    }
+
+    li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 14px;
+    }
+
+    .avatar {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: #dcecdc;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    li:nth-child(even) span.avatar {
+        background: #ffe0d6;
+    }
+
+    .bubble {
+        padding: 8px 14px;
+        border-radius: 4px 16px 16px 16px;
+        background: #eef4f3;
+        font-size: 13px;
+
+        p {
+            margin: 2px 0 0;
+            overflow-wrap: anywhere;
+        }
+    }
+
+    small {
+        display: block;
+        margin-top: 4px;
+        font-size: 11px;
+        color: #8d8178;
+    }
+
+    .no-comments {
+        justify-content: center;
+        color: #8d8178;
+    }
+
+    form {
+        display: flex;
+        gap: 10px;
+        padding: 12px 16px;
+        border-top: 1px solid #e3dfda;
+
+        input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px 18px;
+            border: 0;
+            border-radius: 99px;
+            outline: 0;
+            background: #e4efed;
+        }
+
+        button {
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            width: 42px;
+            height: 42px;
+            margin: 0;
+            border: 0;
+            border-radius: 50%;
+            background: #0f766e;
+            color: #fff;
+            cursor: pointer;
+            padding: 0;
+
+            svg {
+                display: block;
+                transform: translate(-1px, 1px);
+            }
+        }
+    }
+
+    @media (max-width: 900px) {
+        .comments-head button {
+            display: block;
+        }
+    }
+}

@@ -36,6 +36,12 @@ const authSchema = new mongoose.Schema({
             ref: "Post"
         }
     ],
+    savedReels: [
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Reel"
+        }
+    ],
     isPrivate: {
         type: Boolean,
         default: false

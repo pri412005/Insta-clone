@@ -11,6 +11,7 @@ import notificationRoutes from "./routes/notication.routes.js";
 import commentRoutes from "./routes/comments.routes.js";
 import storyRoutes from "./routes/story.routes.js"
 import forgotPasswordRouter from "./routes/forgotpassword.routes.js";
+import reelRoutes from "./routes/reels.routes.js";
 const app = express();
 
 app.use(express.json());
@@ -32,6 +33,7 @@ app.use("/api/notifications", notificationRoutes)
 app.use("/api/comments", commentRoutes)
 app.use("/api/story", storyRoutes);
 app.use("/api/forgot", forgotPasswordRouter)
+app.use("/api/reel",reelRoutes)
 app.use(errorHandler);
 export default app;
 

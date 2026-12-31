@@ -1,0 +1,515 @@
+$accent: #0f766e; // orange ki jagah teal
+$cream: #f6f3f3;
+$soft: #e4efed; // search bar, selected reel
+$line: #e3dfda;
+$text: #1c2524;
+$muted: #6f7775;
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+.reels-page {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template: 72px minmax(0, 1fr) / 240px minmax(0, 1fr) 360px;
+    background: radial-gradient(circle at 50% 45%, #eef6f5 0%, #bec5c5 75%);
+    color: $text;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+
+    input {
+        font-family: inherit;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    button {
+        border: 0;
+        background: none;
+        cursor: pointer;
+        font: inherit;
+        color: inherit;
+    }
+
+    img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: $soft;
+    }
+
+    .topbar {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 0 20px;
+        background: #fff;
+        border-bottom: 1px solid $line;
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        span {
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            background: $accent;
+            color: #fff;
+        }
+
+        h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+    }
+
+    .search {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: min(360px, 40vw);
+        padding: 11px 18px;
+        border-radius: 99px;
+        background: $soft;
+        color: $muted;
+
+        input {
+            flex: 1;
+            min-width: 0;
+            border: 0;
+            outline: 0;
+            background: none;
+        }
+    }
+
+    .upload {
+        margin-left: auto;
+        padding: 10px 20px;
+        border: 1px solid $line;
+        border-radius: 99px;
+        font-weight: 600;
+    }
+
+    .me {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: $accent;
+        color: #fff;
+        font-weight: 700;
+    }
+
+    .tabs,
+    .bottom-nav,
+    .sheet-close {
+        display: none;
+    }
+
+    .up-next {
+        overflow-y: auto;
+        padding: 18px 12px;
+        background: #fff;
+        border-right: 1px solid $line;
+
+        h3 {
+            margin: 0 8px 12px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: $muted;
+        }
+
+        button {
+            display: flex;
+            gap: 12px;
+            width: 100%;
+            padding: 8px;
+            border-radius: 14px;
+            text-align: left;
+
+            &.active {
+                background: $soft;
+            }
+        }
+
+        video {
+            width: 48px;
+            height: 80px;
+            flex-shrink: 0;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        span {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+            font-size: 13px;
+        }
+
+        small {
+            color: $muted;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        em {
+            font-style: normal;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+    }
+
+    .reels-list {
+        min-height: 0;
+        overflow-y: auto;
+        scroll-snap-type: y mandatory;
+        scrollbar-width: none;
+    }
+
+    .reel-row {
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        padding: 14px;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+    }
+
+    .reel-card {
+        position: relative;
+        height: 100%;
+        aspect-ratio: 9 / 16;
+        max-width: 100%;
+        overflow: hidden;
+        border: 3px solid #fff;
+        border-radius: 28px;
+        background: #000;
+        color: #fff;
+        box-shadow: 0 16px 40px rgba(90, 50, 20, 0.18);
+
+        >video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    .play-indicator {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 48px;
+        pointer-events: none;
+    }
+
+    .volume-btn {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        z-index: 2;
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.35);
+        color: #fff;
+    }
+
+    .reel-actions {
+        position: absolute;
+        right: 10px;
+        bottom: 80px;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+
+        button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        i {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.93);
+            color: $text;
+            font-size: 20px;
+        }
+
+        span {
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        small {
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .liked i {
+            color: #e11d48;
+
+            svg {
+                fill: #e11d48;
+            }
+        }
+
+        .saved i svg {
+            fill: $text;
+        }
+    }
+
+    .reel-info {
+        position: absolute;
+        inset: auto 0 0;
+        padding: 60px 72px 18px 14px;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+
+        p {
+            margin: 10px 0;
+            font-size: 14px;
+        }
+    }
+
+    .reel-user {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        button {
+            padding: 5px 14px;
+            border-radius: 99px;
+            background: #fff;
+            color: $text;
+            font-size: 12px;
+            font-weight: 700;
+        }
+    }
+
+    .audio {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.15);
+        font-size: 12px;
+    }
+
+    .progress {
+        position: absolute;
+        inset: auto 0 0;
+        height: 3px;
+
+        div {
+            height: 100%;
+            width: 0;
+            background: $accent;
+        }
+    }
+
+    .empty {
+        display: grid;
+        place-items: center;
+        height: 100%;
+        color: $muted;
+    }
+
+    .side-panel {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        background: #fff;
+        border-left: 1px solid $line;
+    }
+
+    .panel-user {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 20px;
+        border-bottom: 1px solid $line;
+    }
+
+    .panel-caption {
+        margin: 16px 20px 10px;
+        line-height: 1.5;
+        font-size: 14px;
+    }
+
+    .panel-stats {
+        display: flex;
+        gap: 16px;
+        margin: 0 20px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid $line;
+        font-size: 13px;
+        color: $muted;
+
+        b {
+            color: $text;
+        }
+    }
+
+    .panel-comments {
+        flex: 1;
+        min-height: 0;
+    }
+
+    @media (max-width: 1200px) and (min-width: 901px) {
+        grid-template-columns: minmax(0, 1fr) 340px;
+
+        .up-next {
+            display: none;
+        }
+    }
+
+    @media (max-width: 900px) {
+        display: block;
+        background: #000;
+
+        .topbar {
+            position: absolute;
+            inset: 12px 0 auto;
+            z-index: 5;
+            justify-content: center;
+            padding: 0;
+            background: none;
+            border: 0;
+        }
+
+        .brand,
+        .search,
+        .upload,
+        .topbar .me,
+        .up-next {
+            display: none;
+        }
+
+        .tabs {
+            display: flex;
+            padding: 4px;
+            border-radius: 99px;
+            background: rgba(0, 0, 0, 0.35);
+
+            button {
+                padding: 8px 16px;
+                border-radius: 99px;
+                color: #fff;
+                font-size: 13px;
+                font-weight: 700;
+            }
+
+            .active {
+                background: #fff;
+                color: $text;
+            }
+        }
+
+        .reels-list {
+            height: 100%;
+        }
+
+        .reel-row {
+            padding: 0;
+        }
+
+        .reel-card {
+            width: 100%;
+            aspect-ratio: auto;
+            border: 0;
+            border-radius: 0;
+        }
+
+        .volume-btn {
+            top: 20px;
+        }
+
+        .reel-actions {
+            bottom: 170px;
+        }
+
+        .reel-info {
+            padding-bottom: 95px;
+        }
+
+        .progress {
+            bottom: 76px;
+        }
+
+        .bottom-nav {
+            position: absolute;
+            inset: auto 12px 12px;
+            z-index: 5;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 58px;
+            border-radius: 99px;
+            background: $cream;
+            font-size: 20px;
+            color: $muted;
+
+            .add {
+                display: grid;
+                place-items: center;
+                width: 44px;
+                height: 44px;
+                border-radius: 14px;
+                background: $accent;
+                color: #fff;
+            }
+
+            .me {
+                width: 32px;
+                height: 32px;
+                font-size: 13px;
+                color: $text;
+            }
+        }
+
+        .side-panel {
+            position: fixed;
+            inset: auto 0 0;
+            height: 70%;
+            z-index: 10;
+            border-radius: 24px 24px 0 0;
+            transform: translateY(100%);
+            transition: transform 0.25s;
+
+            &.open {
+                transform: none;
+            }
+        }
+
+        .sheet-close {
+            display: block;
+            align-self: flex-end;
+            padding: 12px 18px 0;
+        }
+    }
+}
