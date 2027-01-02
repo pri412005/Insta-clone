@@ -173,7 +173,7 @@ const Rightsidebar = () => {
               <button
                 className="follow-btn"
                 onClick={() => onFollow(u._id)}
-                disabled={loadingId !== null}    
+                disabled={loadingId !== null}
               >
                 {followed[u._id] ? "Following" : "Follow"}
               </button>

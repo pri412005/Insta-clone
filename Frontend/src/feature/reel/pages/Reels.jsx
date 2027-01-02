@@ -1,5 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { FiPlay, FiSearch, FiHome, FiPlusSquare, FiFilm } from "react-icons/fi";
+import {
+    FiPlay,
+    FiSearch,
+    FiHome,
+    FiPlusSquare,
+    FiMail,
+    FiBell
+} from "react-icons/fi";
 import useReels from "../hook/useReels";
 import ReelCard from "../components/ReelCard";
 import ReelComments from "../components/ReelComments";
@@ -7,20 +14,43 @@ import CreateReel from "../components/CreateReel";
 import "../style/Reels.scss";
 import { useAuth } from "../../auth/hook/useAuth"
 import { useNavigate } from 'react-router-dom';
+import { usefollow } from "../../follow/hook/usefollow";
 
 const Reels = () => {
     const navigate = useNavigate();
-    const { reels, loading, error, fetchReels, saveReel,likeReel } = useReels();
+    const { reels, loading, error, fetchReels, saveReel, likeReel } = useReels();
     const [active, setActive] = useState(0);
     const [muted, setMuted] = useState(true);
     const [creating, setCreating] = useState(false);
     const [query, setQuery] = useState("");
     const [sheet, setSheet] = useState(false);
     const [counts, setCounts] = useState({});
-    const [tab, setTab] = useState("For you");
     const listRef = useRef(null);
     const { user } = useAuth();
     const initial = user?.username?.[0]?.toUpperCase() || "?";
+
+    const { handleToggleFollow } = usefollow();
+    const [followed, setFollowed] = useState({});
+    const [loadingId, setLoadingId] = useState(null);
+
+    const onFollow = async (id) => {
+        setLoadingId(id);
+
+        try {
+            const res = await handleToggleFollow(id);
+
+            if (res.type === "follow" || res.type === "unfollow") {
+                setFollowed((prev) => ({
+                    ...prev,
+                    [id]: res.type === "follow"
+                }));
+            }
+        } catch (err) {
+            console.log(err.response?.data || err.message);
+        } finally {
+            setLoadingId(null);
+        }
+    };
 
 
     const shown = reels.filter((r) =>
@@ -66,13 +96,6 @@ const Reels = () => {
                         }}
                     />
                 </label>
-                <div className="tabs">
-                    {["Following", "For you"].map((t) => (
-                        <button key={t} className={tab === t ? "active" : ""} onClick={() => setTab(t)}>
-                            {t}
-                        </button>
-                    ))}
-                </div>
                 <button className="upload" onClick={() => setCreating(true)}>Upload</button>
                 <button className="me" onClick={() => navigate('/profile')}>{initial}</button>
             </header>
@@ -85,7 +108,7 @@ const Reels = () => {
                         <span>
                             <strong>{reel.user?.username}</strong>
                             <small>{reel.caption}</small>
-                          <em>♥ {reel.likesCount ?? reel.likes?.length ?? 0}</em>
+                            <em>♥ {reel.likesCount ?? reel.likes?.length ?? 0}</em>
                         </span>
                     </button>
                 ))}
@@ -103,6 +126,9 @@ const Reels = () => {
                         onVisible={() => setActive(i)}
                         commentsCount={countOf(reel)}
                         onComment={() => setSheet(true)}
+                       onFollow={() => onFollow(reel.user._id)}
+loading={loadingId === reel.user._id}
+following={!!followed[reel.user._id]}
                     />
                 ))}
                 {!shown.length && <div className="empty">
@@ -113,14 +139,13 @@ const Reels = () => {
 
             {current && (
                 <aside className={`side-panel ${sheet ? "open" : ""}`}>
-                    <button className="sheet-close" onClick={() => setSheet(false)}>✕</button>
                     <div className="panel-user">
                         <img src={current.user?.profileImage} alt="" />
                         <strong>{current.user?.username}</strong>
                     </div>
                     <p className="panel-caption">{current.caption}</p>
                     <div className="panel-stats">
-                      <span><b>{current.likesCount ?? current.likes?.length ?? 0}</b> likes</span>
+                        <span><b>{current.likesCount ?? current.likes?.length ?? 0}</b> likes</span>
                         <span><b>{countOf(current)}</b> comments</span>
                     </div>
                     <div className="panel-comments">
@@ -133,13 +158,34 @@ const Reels = () => {
                     </div>
                 </aside>
             )}
-
             <nav className="bottom-nav">
-                <button aria-label="Home"><FiHome /></button>
-                <button aria-label="Search"><FiSearch /></button>
-                <button className="add" aria-label="Upload" onClick={() => setCreating(true)}><FiPlusSquare /></button>
-                <button aria-label="Reels"><FiFilm /></button>
-                <button className="me" onClick={() => navigate('/profile')}>{initial}</button>
+                <button aria-label="Home" onClick={() => navigate("/")}>
+                    <FiHome />
+                </button>
+
+                <button aria-label="Search" onClick={() => navigate("/search")}>
+                    <FiSearch />
+                </button>
+
+                <button
+                    className="add"
+                    aria-label="Upload"
+                    onClick={() => setCreating(true)}
+                >
+                    <FiPlusSquare />
+                </button>
+
+                <button aria-label="Messages" onClick={() => navigate("/messages")}>
+                    <FiMail />
+                </button>
+
+                <button aria-label="Notifications" onClick={() => navigate("/notifications")}>
+                    <FiBell />
+                </button>
+
+                <button className="me" onClick={() => navigate("/profile")}>
+                    {initial}
+                </button>
             </nav>
 
             {creating && <CreateReel onClose={() => setCreating(false)} onCreated={fetchReels} />}

@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { FiVolume2, FiVolumeX, FiPlay, FiMusic } from "react-icons/fi";
 import ReelActions from "./ReelActions";
 
-const ReelCard = ({ reel, muted, onToggleMute, onVisible, commentsCount, onComment, saveReel, likeReel }) => {
+const ReelCard = ({ reel, muted, onToggleMute, onVisible, commentsCount, onComment, saveReel, likeReel, onFollow, loading, following
+}) => {
     const videoRef = useRef(null);
     const barRef = useRef(null);
     const visibleRef = useRef(onVisible);
     const liked = reel.liked || false;
     const [saved, setSaved] = useState(reel.saved || false);
-    const [following, setFollowing] = useState(false);
     const [playing, setPlaying] = useState(false);
     visibleRef.current = onVisible;
 
@@ -61,7 +61,7 @@ const ReelCard = ({ reel, muted, onToggleMute, onVisible, commentsCount, onComme
                 <ReelActions
                     liked={liked}
                     saved={saved}
-                   likesCount={reel.likesCount ?? reel.likes?.length ?? 0}
+                    likesCount={reel.likesCount ?? reel.likes?.length ?? 0}
                     commentsCount={commentsCount}
                     onLike={() => likeReel(reel._id)}
                     onSave={async () => {
@@ -80,8 +80,8 @@ const ReelCard = ({ reel, muted, onToggleMute, onVisible, commentsCount, onComme
                     <div className="reel-user">
                         <img src={reel.user?.profileImage} alt="" />
                         <strong>{reel.user?.username}</strong>
-                        <button onClick={() => setFollowing(!following)}>
-                            {following ? "Following" : "Follow"}
+                        <button onClick={onFollow} disabled={loading}>
+                            {loading ? "..." : following ? "Following" : "Follow"}
                         </button>
                     </div>
                     <p>{reel.caption}</p>

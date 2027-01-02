@@ -8,13 +8,14 @@ const ProtectedLayout = () => {
   const location = useLocation();
 
   const isHomePage = location.pathname === "/";
+  const isReelsPage = location.pathname === "/reels";
 
   return (
     <div className="protected-layout-wrapper">
       {isHomePage && <Navbar />}
 
       <div className={`protected-layout ${!isHomePage ? "non-home-page" : ""}`}>
-        <Leftsidebar />
+        {!isReelsPage && <Leftsidebar />}
 
         <main className="protected-content">
           <Outlet />
