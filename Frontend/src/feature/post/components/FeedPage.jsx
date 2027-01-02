@@ -2,11 +2,20 @@ import PostCard from "../components/PostCard";
 import { usePost } from "../hook/usePost";
 import '../style/feed.scss'
 import FeedSkeleton from "../../../Componenet/FeedSkeleton";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import useReels from "../../reel/hook/useReels";
+import ReelCard from "../../reel/components/ReelCard";
 
 const FeedPage = () => {
 
   const { feed, feedLoading, handleToggleLike, handleDeletePost, handleToggleSave, handleGetFeed, feedError } = usePost();
+  const {
+    saveReel,
+    likeReel
+  } = useReels();
+
+  const [muted, setMuted] = useState(true);
+
 
   useEffect(() => {
     handleGetFeed()
@@ -56,19 +65,31 @@ const FeedPage = () => {
               </p>
             </div>
           ) : (
-            feed.map((post, index) => {
-
-              return (
+            feed.map((item, index) => (
+              item.type === "reel" ? (
+                <div className="feed-reel-wrapper" key={item._id}>
+                  <ReelCard
+                    key={item._id}
+                    reel={item}
+                    saveReel={saveReel}
+                    likeReel={likeReel}
+                    muted={muted}
+                    onToggleMute={() => setMuted((prev) => !prev)}
+                    commentsCount={item.comments?.length ?? 0}
+                    showFollow={false}
+                  />
+                </div>
+              ) : (
                 <PostCard
-                  key={post?._id || index}
-                  user={post.user}
-                  post={post}
+                  key={item._id || index}
+                  user={item.user}
+                  post={item}
                   handleToggleLike={handleToggleLike}
                   handleDeletePost={handleDeletePost}
                   handleToggleSave={handleToggleSave}
                 />
               )
-            })
+            ))
           )}
 
         </div>

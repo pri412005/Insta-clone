@@ -1,5 +1,186 @@
 .feed-page {
+    width: 100%;
+
+    .feed-reel-wrapper {
+        display: flex;
+        justify-content: center;
         width: 100%;
+        padding: 14px;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 20px;
+        box-sizing: border-box;
+
+        * {
+            box-sizing: border-box;
+        }
+
+        button {
+            border: 0;
+            background: none;
+            cursor: pointer;
+            font: inherit;
+            color: inherit;
+        }
+
+        img {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #e5e7eb;
+        }
+
+        .reel-row {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .reel-card {
+            position: relative;
+            height: min(80vh, 720px);
+            aspect-ratio: 9 / 16;
+            max-width: 100%;
+            overflow: hidden;
+            border-radius: 20px;
+            background: #000;
+            color: #fff;
+            box-shadow: 0 12px 30px rgba(31, 41, 55, 0.18);
+
+            > video {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            // "Reel" badge
+            &::before {
+                content: "▶ Reel";
+                position: absolute;
+                top: 14px;
+                left: 14px;
+                z-index: 2;
+                padding: 6px 12px;
+                border-radius: 99px;
+                background: rgba(0, 0, 0, 0.4);
+                font-size: 12px;
+                font-weight: 700;
+            }
+        }
+
+        .play-indicator {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 48px;
+            pointer-events: none;
+        }
+
+        .volume-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 2;
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.4);
+            color: #fff;
+        }
+
+        .reel-actions {
+            position: absolute;
+            right: 10px;
+            bottom: 24px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+
+            button {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 4px;
+                color: #fff;
+                font-size: 12px;
+                font-weight: 700;
+                text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+            }
+
+            i {
+                display: grid;
+                place-items: center;
+                width: 42px;
+                height: 42px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.93);
+                color: #1f2937;
+                font-size: 19px;
+                text-shadow: none;
+            }
+
+            .liked i {
+                color: #e11d48;
+
+                svg {
+                    fill: #e11d48;
+                }
+            }
+
+            .saved i svg {
+                fill: #1f2937;
+            }
+        }
+
+        .reel-info {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 60px 72px 18px 14px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+
+            p {
+                margin: 10px 0;
+                font-size: 14px;
+            }
+        }
+
+        .reel-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .audio {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.18);
+            font-size: 12px;
+        }
+
+        .progress {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 3px;
+
+            div {
+                height: 100%;
+                width: 0;
+                background: linear-gradient(90deg, #7c3aed, #ec4899);
+            }
+        }
+    }
 }
 
 .feed-container {
@@ -15,42 +196,44 @@
     align-items: center;
     margin-top: 40px;
 }
+
 .empty-feed {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  margin: 60px auto;
-  padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin: 60px auto;
+    padding: 40px 20px;
 
-  &__icon {
-    width: 75px;
-    height: 75px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: #f3e8ff;
-    margin-bottom: 18px;
+    &__icon {
+        width: 75px;
+        height: 75px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #f3e8ff;
+        margin-bottom: 18px;
 
-    span {
-      font-size: 32px;
+        span {
+            font-size: 32px;
+        }
     }
-  }
 
-  h3 {
-    font-size: 20px;
-    color: #1f2937;
-    margin-bottom: 8px;
-  }
+    h3 {
+        font-size: 20px;
+        color: #1f2937;
+        margin-bottom: 8px;
+    }
 
-  p {
-    font-size: 14px;
-    color: #6b7280;
-    max-width: 280px;
-    line-height: 1.6;
-  }
+    p {
+        font-size: 14px;
+        color: #6b7280;
+        max-width: 280px;
+        line-height: 1.6;
+    }
 }
+
 
 // tablet
 @media (max-width: 1100px) {

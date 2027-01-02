@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { FiVolume2, FiVolumeX, FiPlay, FiMusic } from "react-icons/fi";
 import ReelActions from "./ReelActions";
 
-const ReelCard = ({ reel, muted, onToggleMute, onVisible, commentsCount, onComment, saveReel, likeReel, onFollow, loading, following
+const ReelCard = ({ reel, muted, onToggleMute, onVisible, commentsCount, onComment, saveReel, likeReel, onFollow, loading, following, showFollow
 }) => {
     const videoRef = useRef(null);
     const barRef = useRef(null);
@@ -11,6 +11,10 @@ const ReelCard = ({ reel, muted, onToggleMute, onVisible, commentsCount, onComme
     const [saved, setSaved] = useState(reel.saved || false);
     const [playing, setPlaying] = useState(false);
     visibleRef.current = onVisible;
+
+    useEffect(() => {
+        setSaved(reel.saved || false);
+    }, [reel.saved]);
 
     useEffect(() => {
         const video = videoRef.current;
@@ -37,7 +41,7 @@ const ReelCard = ({ reel, muted, onToggleMute, onVisible, commentsCount, onComme
     };
 
     return (
-        <section className="reel-row">
+        <section className="reel-row ">
             <div className="reel-card">
                 <video
                     ref={videoRef}
@@ -80,9 +84,11 @@ const ReelCard = ({ reel, muted, onToggleMute, onVisible, commentsCount, onComme
                     <div className="reel-user">
                         <img src={reel.user?.profileImage} alt="" />
                         <strong>{reel.user?.username}</strong>
-                        <button onClick={onFollow} disabled={loading}>
-                            {loading ? "..." : following ? "Following" : "Follow"}
-                        </button>
+                        {showFollow && (
+                            <button onClick={onFollow} disabled={loading}>
+                                {loading ? "..." : following ? "Following" : "Follow"}
+                            </button>
+                        )}
                     </div>
                     <p>{reel.caption}</p>
                     <div className="audio"><FiMusic /> Original audio</div>

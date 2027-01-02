@@ -9,6 +9,7 @@ import notificationModel from "../model/notification.model.js";
 import { io } from "../../server.js";
 import followModel from "../model/follow.model.js";
 import mongoose from "mongoose";
+import ReelModel from "../model/reel.model.js";
 
 const imagekit = new Imagekit({
   publicKey: process.env.IMAGEKIT_PUBLIC_KEY,
@@ -230,28 +231,66 @@ export const toggleLikePost = asyncHandler(async (req, res, next) => {
   }
 });
 export const getFeed = asyncHandler(async (req, res) => {
-  const userId = req.user.id;
-  const currentUser = await authModel.findById(userId);
+    const userId = req.user.id;
 
-  const allPosts = await postModel
-    .find({})
-     .sort({ createdAt: -1 })
-    .populate("user")
-    .lean();
+    const currentUser = await authModel.findById(userId)
+        .select("savedPosts savedReels");
 
-  const posts = await addLikeInfoToPosts(allPosts, userId);
+    // Get accepted following users
+    const following = await followModel.find({
+        follower: userId,
+        status: "accepted"
+    }).select("followee");
 
-  const postsWithSaved = posts.map(post => ({
-    ...post,
-    isSaved: currentUser.savedPosts.some(
-      id => id.toString() === post._id.toString()
-    )
-  }));
+    const followingIds = following.map(f => f.followee);
 
-  res.status(200).json({
-    status: true,
-    data: postsWithSaved,
-  });
+    // Include current user
+    const userIds = [...followingIds, userId];
+
+    // Fetch posts and reels together
+    const [allPosts, allReels] = await Promise.all([
+        postModel.find({ user: { $in: userIds } })
+            .populate("user")
+            .lean(),
+
+        ReelModel.find({ user: { $in: userIds } })
+            .populate("user", "username profileImage")
+            .lean()
+    ]);
+
+    // Add post like and save information
+    const posts = await addLikeInfoToPosts(allPosts, userId);
+
+    const postsWithSaved = posts.map(post => ({
+        ...post,
+        type: "post",
+        isSaved: currentUser.savedPosts.some(
+            id => id.toString() === post._id.toString()
+        )
+    }));
+
+    // Add reel like and save information
+    const savedReelIds = currentUser.savedReels.map(id => id.toString());
+    const userIdString = userId.toString();
+
+    const reelsWithInfo = allReels.map(reel => ({
+        ...reel,
+        type: "reel",
+        saved: savedReelIds.includes(reel._id.toString()),
+        liked: reel.likes.some(
+            id => id.toString() === userIdString
+        ),
+        likesCount: reel.likes.length
+    }));
+
+    // Combine and sort newest first
+    const combinedFeed = [...postsWithSaved, ...reelsWithInfo]
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+    res.status(200).json({
+        success: true,
+        data: combinedFeed
+    });
 });
 export const toggleSavePost = asyncHandler(async (req, res) => {
   const { postId } = req.params;
