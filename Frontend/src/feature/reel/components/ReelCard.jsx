@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { FiVolume2, FiVolumeX, FiPlay, FiMusic } from "react-icons/fi";
 import ReelActions from "./ReelActions";
 
-const ReelCard = ({ reel, muted, onToggleMute, onVisible, commentsCount, onComment, saveReel }) => {
+const ReelCard = ({ reel, muted, onToggleMute, onVisible, commentsCount, onComment, saveReel, likeReel }) => {
     const videoRef = useRef(null);
     const barRef = useRef(null);
     const visibleRef = useRef(onVisible);
-    const [liked, setLiked] = useState(false);
+    const liked = reel.liked || false;
     const [saved, setSaved] = useState(reel.saved || false);
     const [following, setFollowing] = useState(false);
     const [playing, setPlaying] = useState(false);
@@ -61,9 +61,9 @@ const ReelCard = ({ reel, muted, onToggleMute, onVisible, commentsCount, onComme
                 <ReelActions
                     liked={liked}
                     saved={saved}
-                    likesCount={(reel.likes?.length || 0) + (liked ? 1 : 0)}
+                   likesCount={reel.likesCount ?? reel.likes?.length ?? 0}
                     commentsCount={commentsCount}
-                    onLike={() => setLiked(!liked)}
+                    onLike={() => likeReel(reel._id)}
                     onSave={async () => {
                         try {
                             const res = await saveReel(reel._id);

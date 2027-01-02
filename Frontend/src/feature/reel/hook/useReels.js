@@ -27,20 +27,17 @@ const useReels = () => {
         fetchReels();
     }, []);
 
-    const likeReel = async (reelId) => {
-        const res = await toggleReelLike(reelId);
+  const likeReel = async (reelId) => {
+    const res = await toggleReelLike(reelId);
 
-        setReels(prev => prev.map(reel =>
-            reel._id === reelId
-                ? {
-                    ...reel,
-                    likes: res.liked
-                        ? [...reel.likes, res.userId]
-                        : reel.likes.filter(id => id !== res.userId)
-                }
-                : reel
-        ));
-    };
+    setReels(prev => prev.map(reel =>
+        reel._id === reelId
+            ? { ...reel, liked: res.liked, likesCount: res.likesCount }
+            : reel
+    ));
+
+    return res;
+};
 
     const saveReel = async (reelId) => {
         return await toggleSaveReel(reelId);

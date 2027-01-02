@@ -17,7 +17,10 @@ const ReelActions = ({
 }) => {
     return (
         <div className="reel-actions">
-            <button className={liked ? "on liked" : ""} onClick={onLike}>
+            <button className={liked ? "on liked" : ""} onClick={() => {
+                onLike?.();
+                console.log("liked button");
+            }}>
                 <i><FiHeart /></i>
                 <small>{likesCount}</small>
             </button>
@@ -32,7 +35,7 @@ const ReelActions = ({
                 <small>Share</small>
             </button>
 
-            <button className={saved ? "on saved" : ""} onClick={onSave} onSave={() => saveReel(reel._id)}>
+            <button className={saved ? "on saved" : ""} onClick={onSave}>
                 <i><FiBookmark /></i>
                 <small>Save</small>
             </button>

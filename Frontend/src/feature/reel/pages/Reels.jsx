@@ -6,10 +6,11 @@ import ReelComments from "../components/ReelComments";
 import CreateReel from "../components/CreateReel";
 import "../style/Reels.scss";
 import { useAuth } from "../../auth/hook/useAuth"
-
+import { useNavigate } from 'react-router-dom';
 
 const Reels = () => {
-    const { reels, loading, error, fetchReels,saveReel } = useReels();
+    const navigate = useNavigate();
+    const { reels, loading, error, fetchReels, saveReel,likeReel } = useReels();
     const [active, setActive] = useState(0);
     const [muted, setMuted] = useState(true);
     const [creating, setCreating] = useState(false);
@@ -73,7 +74,7 @@ const Reels = () => {
                     ))}
                 </div>
                 <button className="upload" onClick={() => setCreating(true)}>Upload</button>
-                <div className="me">{initial}</div>
+                <button className="me" onClick={() => navigate('/profile')}>{initial}</button>
             </header>
 
             <aside className="up-next">
@@ -84,7 +85,7 @@ const Reels = () => {
                         <span>
                             <strong>{reel.user?.username}</strong>
                             <small>{reel.caption}</small>
-                            <em>♥ {reel.likes?.length || 0}</em>
+                          <em>♥ {reel.likesCount ?? reel.likes?.length ?? 0}</em>
                         </span>
                     </button>
                 ))}
@@ -96,6 +97,7 @@ const Reels = () => {
                         key={reel._id}
                         reel={reel}
                         saveReel={saveReel}
+                        likeReel={likeReel}
                         muted={muted}
                         onToggleMute={() => setMuted((m) => !m)}
                         onVisible={() => setActive(i)}
@@ -118,7 +120,7 @@ const Reels = () => {
                     </div>
                     <p className="panel-caption">{current.caption}</p>
                     <div className="panel-stats">
-                        <span><b>{current.likes?.length || 0}</b> likes</span>
+                      <span><b>{current.likesCount ?? current.likes?.length ?? 0}</b> likes</span>
                         <span><b>{countOf(current)}</b> comments</span>
                     </div>
                     <div className="panel-comments">
@@ -137,7 +139,7 @@ const Reels = () => {
                 <button aria-label="Search"><FiSearch /></button>
                 <button className="add" aria-label="Upload" onClick={() => setCreating(true)}><FiPlusSquare /></button>
                 <button aria-label="Reels"><FiFilm /></button>
-                <span className="me">{initial}</span>
+                <button className="me" onClick={() => navigate('/profile')}>{initial}</button>
             </nav>
 
             {creating && <CreateReel onClose={() => setCreating(false)} onCreated={fetchReels} />}

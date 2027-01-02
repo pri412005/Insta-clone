@@ -63,14 +63,18 @@ export const getReels = asyncHandler(async (req, res) => {
         .sort({ createdAt: -1 });
 
     const savedIds = user.savedReels.map(id => id.toString());
-
-    console.log("Logged in user:", req.user.id);
-    console.log("Saved reel IDs:", savedIds);
-    console.log("All reel IDs:", reels.map(r => r._id.toString()));
+    const userId = req.user.id.toString();
 
     const updatedReels = reels.map(reel => ({
         ...reel.toObject(),
-        saved: savedIds.includes(reel._id.toString())
+
+        saved: savedIds.includes(reel._id.toString()),
+
+        liked: reel.likes.some(
+            id => id.toString() === userId
+        ),
+
+        likesCount: reel.likes.length
     }));
 
     res.status(200).json({
